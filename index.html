@@ -100,7 +100,7 @@
   <h2 id="vk-education" style="font-size:clamp(36px,6vw,56px)!important;line-height:1.05!important;color:#fff!important;margin:0 0 24px!important;font-weight:600!important">Educa<em style="color:#e03131!important;font-style:italic!important">tion</em></h2>
   <div class="vk-edu-grid" style="display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important;gap:16px!important;margin:0 0 56px!important">
    <div class="vk-edu" style="background:linear-gradient(160deg,#161616,#0d0d0d)!important;border:1px solid #333!important;border-radius:16px!important;padding:22px!important;box-shadow:0 12px 32px rgba(0,0,0,.55)!important;min-width:0!important">
-    <div class="vk-edu-top" style="display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:12px!important;margin:0 0 12px!important"><div class="vk-edu-title" style="font-size:20px!important;line-height:1.25!important;color:#fff!important;font-weight:700!important">B.Tech Artificial Intelligence</div><span class="vk-year" style="background:#e03131!important;color:#fff!important;border-radius:999px!important;padding:4px 12px!important;font-size:13px!important;font-weight:700!important;white-space:nowrap!important;flex:none!important">2026-2030</span></div>
+    <div class="vk-edu-top" style="display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:12px!important;margin:0 0 12px!important"><div class="vk-edu-title" style="font-size:20px!important;line-height:1.25!important;color:#fff!important;font-weight:700!important">B.Tech Artificial Intelligence</div><span class="vk-year" style="background:#e03131!important;color:#fff!important;border-radius:999px!important;padding:4px 12px!important;font-size:13px!important;font-weight:700!important;white-space:nowrap!important;flex:none!important">2026 – 2030</span></div>
     <div class="vk-edu-school" style="font-size:17px!important;line-height:1.45!important;color:#e7e5e4!important">SRM Institute of Science and Technology (SRMIST)</div>
    </div>
    <div class="vk-edu" style="background:linear-gradient(160deg,#161616,#0d0d0d)!important;border:1px solid #333!important;border-radius:16px!important;padding:22px!important;box-shadow:0 12px 32px rgba(0,0,0,.55)!important;min-width:0!important">
@@ -295,10 +295,10 @@
 #root .hero-scroll{display:none!important}
 @keyframes vkOwnScrollBounce{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(8px);opacity:1}}
 @keyframes vkOwnScrollLine{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
-#vk-scroll-ind{opacity:1!important;visibility:visible!important;position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:24px!important;transform:translateX(-50%)!important;z-index:9500!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important;pointer-events:none!important;margin:0!important;padding:0!important;transition:opacity .3s ease!important}
+#vk-scroll-ind{opacity:1!important;visibility:visible!important;position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:24px!important;transform:translateX(-50%)!important;z-index:2147483000!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important;pointer-events:none!important;margin:0!important;padding:0!important;transition:opacity .3s ease!important}
 #vk-scroll-ind .vk-scroll-txt{display:block!important;font:500 12px/1 Inter,system-ui,sans-serif!important;letter-spacing:.35em!important;padding-left:.35em!important;color:#d6d3d1!important;text-align:center!important;animation:vkOwnScrollBounce 1.8s ease-in-out infinite!important;will-change:transform,opacity}
 #vk-scroll-ind .vk-scroll-ln{display:block!important;width:1px!important;height:44px!important;background:#e03131!important;transform-origin:top center!important;animation:vkOwnScrollLine 1.8s ease-in-out infinite!important;will-change:transform,opacity}
-@media (prefers-reduced-motion:reduce){#vk-scroll-ind .vk-scroll-txt,#vk-scroll-ind .vk-scroll-ln{animation:none!important}}
+@media (max-height:700px){#vk-scroll-ind{display:flex!important;visibility:visible!important;bottom:16px!important}#vk-scroll-ind .vk-scroll-ln{height:32px!important}}
 </style>
 <div id="vk-scroll-ind" aria-hidden="true"><span class="vk-scroll-txt">SCROLL</span><span class="vk-scroll-ln"></span></div>
 <script>
@@ -325,7 +325,7 @@
  }
  function onScroll(){ if(ind){ind.style.setProperty('display','flex','important');ind.style.setProperty('visibility','visible','important');ind.style.setProperty('opacity', window.scrollY>300?'0':'1','important');} }
  hideOld(); onScroll();
- var n=0,t=setInterval(function(){hideOld();if(++n>40)clearInterval(t);},250);
+ var n=0,t=setInterval(function(){hideOld();onScroll();if(++n>60)clearInterval(t);},250);
  window.addEventListener('scroll',onScroll,{passive:true});
 })();
 </script>
