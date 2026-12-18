@@ -76,7 +76,7 @@
   <h2 style="font-size:clamp(36px,6vw,56px)!important;line-height:1.05!important;color:#fff!important;margin:0 0 24px!important;font-weight:600!important">Educa<em style="color:#e03131!important;font-style:italic!important">tion</em></h2>
   <div class="vk-edu-grid" style="display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important;gap:16px!important;margin:0 0 56px!important">
    <div class="vk-edu" style="background:linear-gradient(160deg,#161616,#0d0d0d)!important;border:1px solid #333!important;border-radius:16px!important;padding:22px!important;box-shadow:0 12px 32px rgba(0,0,0,.55)!important;min-width:0!important">
-    <div class="vk-edu-top" style="display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:12px!important;margin:0 0 12px!important"><div class="vk-edu-title" style="font-size:20px!important;line-height:1.25!important;color:#fff!important;font-weight:700!important">B.Tech Artificial Intelligence</div><span class="vk-year" style="background:#e03131!important;color:#fff!important;border-radius:999px!important;padding:4px 12px!important;font-size:13px!important;font-weight:700!important;white-space:nowrap!important;flex:none!important">2026–2030</span></div>
+    <div class="vk-edu-top" style="display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:12px!important;margin:0 0 12px!important"><div class="vk-edu-title" style="font-size:20px!important;line-height:1.25!important;color:#fff!important;font-weight:700!important">B.Tech Artificial Intelligence</div><span class="vk-year" style="background:#e03131!important;color:#fff!important;border-radius:999px!important;padding:4px 12px!important;font-size:13px!important;font-weight:700!important;white-space:nowrap!important;flex:none!important">2026-2030</span></div>
     <div class="vk-edu-school" style="font-size:17px!important;line-height:1.45!important;color:#e7e5e4!important">SRM Institute of Science and Technology (SRMIST)</div>
    </div>
    <div class="vk-edu" style="background:linear-gradient(160deg,#161616,#0d0d0d)!important;border:1px solid #333!important;border-radius:16px!important;padding:22px!important;box-shadow:0 12px 32px rgba(0,0,0,.55)!important;min-width:0!important">
@@ -115,9 +115,27 @@
  function hideSections(){document.querySelectorAll('#root .journey, #root section[aria-label="Journey and roles"], #root section.featured, #root #work, #root section[aria-label="Featured work"], #root .interlude, #root section.contact, #root #contact, #root .footer, #root footer').forEach(function(el){el.style.setProperty('display','none','important');el.setAttribute('aria-hidden','true');});}
 
  function polishAbout(){var el=document.querySelector('#root .about-text');if(el&&!el.dataset.vkDone){el.dataset.vkDone='1';el.innerHTML='Vansh Kesar \u2014 B.Tech AI student at <em>SRM Institute of Science and Technology</em>, building AI \u00d7 web products. 2\u00d7 hackathon winner, web developer at CODENEX CLUB.';}}
- function tick(){hideSections();polishAbout();document.querySelectorAll('#root .navbar a, #root .navbar button').forEach(function(el){if(/let'?s chat/i.test(el.textContent||'')&&!el.dataset.vkChat){el.dataset.vkChat='1';el.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var t=document.getElementById('vk-contact');if(t)t.scrollIntoView({behavior:'smooth'});},true);}});}
+ function setImp(el,prop,val){if(el.style.getPropertyValue(prop)!==val||el.style.getPropertyPriority(prop)!=='important')el.style.setProperty(prop,val,'important');}
+ function fixHeader(){
+  var el=document.querySelector('#root .navbar, #root header, #root nav');
+  if(!el){var all=document.querySelectorAll('#root *');for(var i=0;i<all.length;i++){var tx=(all[i].textContent||'').replace(/\s+/g,' ');if(/menu/i.test(tx)&&/vansh kesar/i.test(tx)&&/let'?s chat/i.test(tx)&&all[i].children.length<=6){el=all[i];break;}}}
+  if(!el)return;
+  var cs=window.getComputedStyle(el);
+  var headerOk=cs.position==='fixed'&&cs.backgroundColor==='rgba(0, 0, 0, 0.92)'&&(cs.backdropFilter==='blur(14px)'||cs.webkitBackdropFilter==='blur(14px)')&&cs.zIndex==='9999'&&cs.mixBlendMode==='normal'&&cs.color==='rgb(255, 255, 255)'&&el.style.getPropertyPriority('background-color')==='important';
+  if(!headerOk){
+   setImp(el,'position','fixed');setImp(el,'top','0');setImp(el,'left','0');setImp(el,'right','0');
+   setImp(el,'width','100%');setImp(el,'box-sizing','border-box');
+   setImp(el,'padding','16px clamp(16px, 4vw, 48px)');
+   setImp(el,'background','rgba(0, 0, 0, 0.92)');setImp(el,'background-color','rgba(0, 0, 0, 0.92)');
+   setImp(el,'backdrop-filter','blur(14px)');setImp(el,'-webkit-backdrop-filter','blur(14px)');
+   setImp(el,'z-index','9999');setImp(el,'mix-blend-mode','normal');setImp(el,'color','#ffffff');
+  }
+  el.querySelectorAll('*').forEach(function(c){var ccs=window.getComputedStyle(c);if(ccs.mixBlendMode!=='normal')setImp(c,'mix-blend-mode','normal');if(ccs.color!=='rgb(255, 255, 255)')setImp(c,'color','#ffffff');});
+ }
+ function tick(){fixHeader();hideSections();polishAbout();document.querySelectorAll('#root .navbar a, #root .navbar button').forEach(function(el){if(/let'?s chat/i.test(el.textContent||'')&&!el.dataset.vkChat){el.dataset.vkChat='1';el.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var t=document.getElementById('vk-contact');if(t)t.scrollIntoView({behavior:'smooth'});},true);}});}
  tick();var n=0;var t=setInterval(function(){tick();if(++n>20)clearInterval(t);},500);
- if(window.MutationObserver){var root=document.getElementById('root');if(root){new MutationObserver(tick).observe(root,{childList:true,subtree:true});}}
+ if(window.MutationObserver){var root=document.getElementById('root');if(root){new MutationObserver(tick).observe(root,{childList:true,subtree:true});new MutationObserver(fixHeader).observe(root,{attributes:true,attributeFilter:['class','style'],subtree:true});}}
+ setInterval(fixHeader,1000);
  document.querySelectorAll('#vk-extra .vk-cert').forEach(function(a){
   a.addEventListener('click',function(e){e.preventDefault();var src=a.querySelector('img').src,title=a.getAttribute('data-title');var w=window.open('','_blank');if(w){w.document.write('<title>'+title+'</title><body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh"><img src="'+src+'" style="max-width:100%;max-height:100vh"></body>');w.document.close();}});
  });
@@ -159,7 +177,7 @@
   q=q.toLowerCase();
   if(/certif|award|hackathon/.test(q))return 'Vansh ke 4 certificates hain: Hack the Constraint Hackathon 2026 — Certificate of Organizing (CODENEX CLUB, SRMIST, Nov 2026), StartupX Hackathon 2026 (Gamnexis, Sep 2026), Vibe Coding Workshop — Prompt to Paradigm (Aaruush, SRMIST, Sep 2026), aur Iridescence 1.0 — Certificate of Participation (SRMIST, Sep 2026). Wo 2× hackathon winner bhi hai.';
   if(/project|work|fitprint|fixmywallet|build/.test(q))return 'Projects: Fitprint (AI fit intelligence), FIXMYWALLET (live demo: vanshkesar23.github.io/FIXMYWALLET/), aur ye Portfolio website. GitHub: github.com/vanshkesar23';
-  if(/educat|college|study|school|class|degree|srm/.test(q))return 'Education: B.Tech Artificial Intelligence (CINTEL), SRM Institute of Science and Technology, Kattankulathur, Chennai (2026–2030). Usse pehle Class 12 aur Class 10.';
+  if(/educat|college|study|school|class|degree|srm/.test(q))return 'Education: B.Tech Artificial Intelligence (CINTEL), SRM Institute of Science and Technology, Kattankulathur, Chennai (2026-2030). Usse pehle Class 12 aur Class 10.';
   if(/contact|email|linkedin|github|instagram|reach/.test(q))return 'Contact: Email vk6092@srmist.edu.in · LinkedIn linkedin.com/in/vanshkesar · GitHub github.com/vanshkesar23 · Instagram @vanshkesar_01 · Portfolio vanshkesar23.github.io';
   if(/skill|tech|stack|code/.test(q))return 'Skills: Python, C, JavaScript, TypeScript, HTML/CSS, React, Next.js, Tailwind CSS, Framer Motion, Git/GitHub aur Vercel.';
   if(/who|vansh|about|kaun/.test(q))return 'Vansh Kesar B.Tech AI student hai SRM Institute of Science and Technology mein, AI × web products banata hai. 2× hackathon winner aur CODENEX CLUB mein web developer hai.';
