@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Vansh Kesar — B.Tech Artificial Intelligence student at SRM Institute of Science and Technology, Kattankulathur. Web developer at CODENEX CLUB, 2× hackathon winner, building AI products and modern web experiences." />
-<meta name="theme-color" content="#faf7f2" />
+<meta name="theme-color" content="#ffffff" />
 <title>Vansh Kesar — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -281,6 +281,58 @@ header{background:rgba(250,247,242,.88);border-bottom:1px solid var(--line);padd
 @media(max-height:700px) and (max-width:820px){
   .hero .sub{display:none}
   .stats{margin-top:20px}
+}
+</style>
+
+<style>
+/* Contrast fix: pure white, strong black/red, hero fits phone screen */
+:root{--bg:#ffffff;--text:#111111;--muted:#444444;--accent:#e03131;--line:#d9d9d9;--card:#ffffff}
+body{background:#ffffff;color:#111111}
+body::before{display:none!important}
+.hero .glow,.hero .glow2{display:none!important}
+header{background:rgba(255,255,255,.96);border-bottom:1px solid #d9d9d9}
+header .brand{color:#111;font-weight:600}
+nav a{color:#333;font-weight:500}
+nav a:hover{color:#e03131}
+.eyebrow,.hero .role,.hero .sub,.stat .l,.fact .k,.project p,.cert .issuer,.ach p,.contact .note,.links a span,footer{color:#444}
+.hero h1,.sec-head h2,.project h3,.cert h3,.ach h3,.contact h2,.stat .n{color:#111}
+.accent,.eyebrow b,.stat .n em{color:#e03131}
+.btn-solid{background:#e03131;color:#fff;font-weight:600}
+.btn-solid:hover{box-shadow:0 12px 28px rgba(224,49,49,.28)}
+.btn-ghost{border:1.5px solid #111;color:#111;background:#fff;font-weight:500}
+.btn-ghost:hover{border-color:#e03131;color:#e03131}
+.stats{border-top:1px solid #d9d9d9}
+.fact,.project,.skill-card,.cert{background:#fff;border-color:#d9d9d9;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.fact:hover,.project:hover,.skill-card:hover,.cert:hover{border-color:#111}
+.pv1,.pv2,.pv3{background:#fafafa}
+.pv-init{color:#111}.pv-sub{color:#444}
+.tag{border-color:#bbb;color:#222;background:#fff}
+.view-cert{background:#e03131}
+#vai-btn{background:#111;color:#fff;border:1px solid #111;box-shadow:0 10px 28px rgba(0,0,0,.22);padding:11px 17px;font-size:.76rem}
+#vai-panel{background:#fff;border-color:#d9d9d9;box-shadow:0 24px 60px rgba(0,0,0,.20)}
+.vai-head{background:#fafafa}.vai-msg.bot{background:#f2f2f2;color:#111}
+#vai-input{background:#fff;color:#111;border-color:#bbb}
+.vai-chip{border-color:#bbb;color:#333}
+@media(max-width:820px){
+  header{padding:8px 16px}
+  .hero{min-height:100svh;padding-top:86px;padding-bottom:74px;justify-content:center}
+  .hero .eyebrow{font-size:.62rem;letter-spacing:.2em;line-height:1.55}
+  .hero h1{font-size:clamp(2.9rem,14.5vw,4rem);margin-top:6px}
+  .hero .role{margin-top:12px;font-size:.7rem}
+  .hero .sub{margin-top:10px;font-size:.95rem;line-height:1.5}
+  .hero .cta{margin-top:18px}
+  .cta .btn{padding:12px 10px}
+  .stats{margin-top:22px;grid-template-columns:1fr 1fr;gap:4px 12px}
+  .stat{padding:10px 4px 0}
+  .stat .n{font-size:1.55rem;line-height:1.1}
+  .stat .l{font-size:.58rem;letter-spacing:.14em;line-height:1.45;margin-top:2px}
+  #vai-btn{right:14px;bottom:14px;padding:10px 15px}
+}
+@media(max-height:760px) and (max-width:820px){
+  .hero{padding-top:78px;padding-bottom:64px}
+  .hero .sub{display:none}
+  .stats{margin-top:16px}
+  .stat .n{font-size:1.35rem}
 }
 </style>
 </head>
