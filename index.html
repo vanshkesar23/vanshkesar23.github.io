@@ -18,7 +18,7 @@
     <div id="root"></div>
 <!-- Education + Certificates (added) -->
 <style>
-#root .journey{display:none!important}
+#root .journey,#root section.featured,#root #work,#root section[aria-label="Featured work"]{display:none!important}
 #vk-extra{position:relative!important;z-index:1;background:#000!important;color:#f5f0e8;font-family:Inter,system-ui,sans-serif;padding:56px 20px 72px;margin-top:0;clear:both}
 #vk-extra .vk-wrap{max-width:1100px!important;margin:0 auto!important}
 #vk-extra h2{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(28px,5vw,42px);margin:0 0 18px;color:#f5f0e8}
@@ -46,8 +46,12 @@
 </section>
 <script>
 (function(){
- function hideJourney(){var j=document.querySelector('#root .journey, #root section[aria-label="Journey and roles"]');if(j){j.style.setProperty('display','none','important');}}
- hideJourney();var n=0;var t=setInterval(function(){hideJourney();if(++n>20)clearInterval(t);},500);
+ function hideSections(){document.querySelectorAll('#root .journey, #root section[aria-label="Journey and roles"], #root section.featured, #root #work, #root section[aria-label="Featured work"]').forEach(function(el){el.style.setProperty('display','none','important');el.setAttribute('aria-hidden','true');});}
+
+ function polishAbout(){var el=document.querySelector('#root .about-text');if(el&&!el.dataset.vkDone){el.dataset.vkDone='1';el.innerHTML='Vansh Kesar \u2014 B.Tech AI student at <em>SRM Institute of Science and Technology</em>, building AI \u00d7 web products. 2\u00d7 hackathon winner, web developer at CODENEX CLUB.';}}
+ function tick(){hideSections();polishAbout();}
+ tick();var n=0;var t=setInterval(function(){tick();if(++n>20)clearInterval(t);},500);
+ if(window.MutationObserver){var root=document.getElementById('root');if(root){new MutationObserver(tick).observe(root,{childList:true,subtree:true});}}
  document.querySelectorAll('#vk-extra .vk-cert').forEach(function(a){
   a.addEventListener('click',function(e){e.preventDefault();var src=a.querySelector('img').src,title=a.getAttribute('data-title');var w=window.open('','_blank');if(w){w.document.write('<title>'+title+'</title><body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh"><img src="'+src+'" style="max-width:100%;max-height:100vh"></body>');w.document.close();}});
  });
