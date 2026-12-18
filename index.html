@@ -95,9 +95,112 @@
 #vk-extra small{font-size:14px!important;color:#e7e5e4!important}
 @media(max-width:640px){#vk-extra{padding-bottom:84px!important}}
 </style>
+
+<style>
+/* premium projects (top, after About) */
+#vk-extra h2[id]{scroll-margin-top:96px!important}
+#vk-extra .vk-proj-head{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:14px!important;flex-wrap:wrap!important;margin:0 0 8px!important}
+#vk-extra .vk-proj-head h2{font-size:clamp(40px,7vw,64px)!important;line-height:1!important;color:#fff!important;margin:0!important;font-weight:600!important}
+#vk-extra .vk-proj-head h2 em{color:#e03131!important;font-style:italic!important}
+#vk-extra .vk-proj-count{flex:none!important;background:rgba(224,49,49,.14)!important;color:#ff8787!important;border:1px solid rgba(224,49,49,.55)!important;border-radius:999px!important;padding:7px 14px!important;font-size:12px!important;font-weight:800!important;letter-spacing:.12em!important;margin-bottom:10px!important}
+#vk-extra .vk-proj-sub{color:#d6d3d1!important;font-size:15px!important;line-height:1.5!important;margin:0 0 26px!important}
+#vk-extra .vk-proj-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;margin:0 0 64px!important}
+#vk-extra .vk-proj{position:relative!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:10px!important;min-width:0!important;box-sizing:border-box!important;background:radial-gradient(420px 200px at 85% -30%,rgba(224,49,49,.20),transparent 65%),linear-gradient(160deg,#171717,#0b0b0b 65%)!important;border:1px solid #2e2e2e!important;border-radius:20px!important;padding:24px!important;box-shadow:0 16px 40px rgba(0,0,0,.55)!important;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease!important}
+#vk-extra .vk-proj:hover{transform:translateY(-5px)!important;border-color:rgba(224,49,49,.7)!important;box-shadow:0 24px 54px rgba(0,0,0,.65),0 0 0 1px rgba(224,49,49,.15),0 14px 44px rgba(224,49,49,.16)!important}
+#vk-extra .vk-proj-top{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important}
+#vk-extra .vk-proj-num{font-family:"Playfair Display",serif!important;font-style:italic!important;font-size:26px!important;line-height:1!important;color:#e03131!important}
+#vk-extra .vk-proj-badge{color:#ff8787!important;font-size:11px!important;font-weight:800!important;letter-spacing:.14em!important;white-space:nowrap!important}
+#vk-extra .vk-proj-title{font-size:23px!important;line-height:1.18!important;color:#fff!important;font-weight:700!important;margin:2px 0 0!important;letter-spacing:-.01em!important}
+#vk-extra .vk-proj-desc{font-size:15px!important;line-height:1.5!important;color:#e7e5e4!important;margin:0!important}
+#vk-extra .vk-proj-tech{font-size:13px!important;line-height:1.4!important;color:#ff8787!important;font-weight:700!important;letter-spacing:.05em!important}
+#vk-extra .vk-proj-btns{display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin:auto 0 0!important;padding-top:10px!important}
+#vk-extra .vk-proj-btns a{display:inline-block!important;border-radius:999px!important;padding:10px 20px!important;margin:0!important;color:#fff!important;text-decoration:none!important;font-size:14px!important;font-weight:700!important;transition:transform .25s ease,background .25s ease,border-color .25s ease!important}
+#vk-extra .vk-proj-live{background:#e03131!important;border:1px solid #e03131!important}
+#vk-extra .vk-proj-live:hover{background:#c92a2a!important;transform:translateY(-2px)!important}
+#vk-extra .vk-proj-gh{background:#111!important;border:1px solid #444!important}
+#vk-extra .vk-proj-gh:hover{border-color:#e03131!important;transform:translateY(-2px)!important}
+@media(max-width:640px){
+ #vk-extra .vk-proj-grid{gap:12px!important;margin-bottom:52px!important}
+ #vk-extra .vk-proj{padding:16px 14px!important;border-radius:16px!important;gap:8px!important}
+ #vk-extra .vk-proj-num{font-size:20px!important}
+ #vk-extra .vk-proj-badge{font-size:9px!important;letter-spacing:.1em!important}
+ #vk-extra .vk-proj-title{font-size:16.5px!important}
+ #vk-extra .vk-proj-desc{font-size:12.5px!important;line-height:1.45!important}
+ #vk-extra .vk-proj-tech{font-size:11px!important}
+ #vk-extra .vk-proj-btns{gap:7px!important;padding-top:6px!important}
+ #vk-extra .vk-proj-btns a{padding:8px 13px!important;font-size:12.5px!important}
+ #vk-extra .vk-proj-sub{font-size:14px!important;margin-bottom:20px!important}
+ #vk-extra .vk-proj-count{font-size:10.5px!important;padding:6px 11px!important;margin-bottom:6px!important}
+}
+@media (prefers-reduced-motion:reduce){#vk-extra .vk-proj,#vk-extra .vk-proj-btns a{transition:none!important}#vk-extra .vk-proj:hover{transform:none!important}}
+</style>
 <section id="vk-extra" style="position:relative!important;z-index:1!important;background:#000!important;color:#f5f0e8!important;padding:56px 20px 88px!important">
  <div class="vk-wrap" style="max-width:1100px;margin:0 auto">
-  <h2 id="vk-education" style="font-size:clamp(36px,6vw,56px)!important;line-height:1.05!important;color:#fff!important;margin:0 0 24px!important;font-weight:600!important">Educa<em style="color:#e03131!important;font-style:italic!important">tion</em></h2>
+    <div class="vk-proj-head">
+   <h2 id="vk-projects">Proj<em>ects</em></h2>
+   <span class="vk-proj-count">08 PROJECTS · ALL LIVE</span>
+  </div>
+  <p class="vk-proj-sub">Built, shipped and live — tap any card to try it.</p>
+  <div class="vk-proj-grid">
+   <article class="vk-proj">
+    <div class="vk-proj-top"><span class="vk-proj-num">01</span><span class="vk-proj-badge">● LIVE</span></div>
+    <h3 class="vk-proj-title">Job Application Tracker</h3>
+    <p class="vk-proj-desc">Track applications, status pipeline, filters and follow-ups.</p>
+    <div class="vk-proj-tech">HTML · CSS · JavaScript</div>
+    <div class="vk-proj-btns"><a class="vk-proj-live" href="https://vanshkesar23.github.io/job-application-tracker/" target="_blank" rel="noopener">Live ↗</a><a class="vk-proj-gh" href="https://github.com/vanshkesar23/job-application-tracker" target="_blank" rel="noopener">GitHub</a></div>
+   </article>
+   <article class="vk-proj">
+    <div class="vk-proj-top"><span class="vk-proj-num">02</span><span class="vk-proj-badge">● LIVE</span></div>
+    <h3 class="vk-proj-title">Canteen Live Queue</h3>
+    <p class="vk-proj-desc">Pre-order food and watch your live token move in the queue.</p>
+    <div class="vk-proj-tech">HTML · CSS · JavaScript</div>
+    <div class="vk-proj-btns"><a class="vk-proj-live" href="https://vanshkesar23.github.io/canteen-live-queue/" target="_blank" rel="noopener">Live ↗</a><a class="vk-proj-gh" href="https://github.com/vanshkesar23/canteen-live-queue" target="_blank" rel="noopener">GitHub</a></div>
+   </article>
+   <article class="vk-proj">
+    <div class="vk-proj-top"><span class="vk-proj-num">03</span><span class="vk-proj-badge">● LIVE</span></div>
+    <h3 class="vk-proj-title">URL Shortener Analytics</h3>
+    <p class="vk-proj-desc">Short links with click analytics, charts and QR codes.</p>
+    <div class="vk-proj-tech">HTML · CSS · JavaScript</div>
+    <div class="vk-proj-btns"><a class="vk-proj-live" href="https://vanshkesar23.github.io/url-shortener-analytics/" target="_blank" rel="noopener">Live ↗</a><a class="vk-proj-gh" href="https://github.com/vanshkesar23/url-shortener-analytics" target="_blank" rel="noopener">GitHub</a></div>
+   </article>
+   <article class="vk-proj">
+    <div class="vk-proj-top"><span class="vk-proj-num">04</span><span class="vk-proj-badge">● LIVE</span></div>
+    <h3 class="vk-proj-title">Notes Q&A RAG</h3>
+    <p class="vk-proj-desc">Ask questions from your notes, answered with source citations.</p>
+    <div class="vk-proj-tech">JavaScript · RAG</div>
+    <div class="vk-proj-btns"><a class="vk-proj-live" href="https://vanshkesar23.github.io/notes-qa-rag/" target="_blank" rel="noopener">Live ↗</a><a class="vk-proj-gh" href="https://github.com/vanshkesar23/notes-qa-rag" target="_blank" rel="noopener">GitHub</a></div>
+   </article>
+   <article class="vk-proj">
+    <div class="vk-proj-top"><span class="vk-proj-num">05</span><span class="vk-proj-badge">● LIVE</span></div>
+    <h3 class="vk-proj-title">Expense Splitter</h3>
+    <p class="vk-proj-desc">Split group expenses into the fewest settlements, with UPI links.</p>
+    <div class="vk-proj-tech">HTML · CSS · JavaScript</div>
+    <div class="vk-proj-btns"><a class="vk-proj-live" href="https://vanshkesar23.github.io/expense-splitter/" target="_blank" rel="noopener">Live ↗</a><a class="vk-proj-gh" href="https://github.com/vanshkesar23/expense-splitter" target="_blank" rel="noopener">GitHub</a></div>
+   </article>
+   <article class="vk-proj">
+    <div class="vk-proj-top"><span class="vk-proj-num">06</span><span class="vk-proj-badge">● LIVE</span></div>
+    <h3 class="vk-proj-title">Fitprint</h3>
+    <p class="vk-proj-desc">AI fit intelligence for fashion-tech.</p>
+    <div class="vk-proj-tech">TypeScript · Next.js</div>
+    <div class="vk-proj-btns"><a class="vk-proj-live" href="https://fitprint-mu.vercel.app" target="_blank" rel="noopener">Live ↗</a><a class="vk-proj-gh" href="https://github.com/vanshkesar23/Fitprint" target="_blank" rel="noopener">GitHub</a></div>
+   </article>
+   <article class="vk-proj">
+    <div class="vk-proj-top"><span class="vk-proj-num">07</span><span class="vk-proj-badge">● LIVE</span></div>
+    <h3 class="vk-proj-title">FIXMYWALLET</h3>
+    <p class="vk-proj-desc">Personal finance tracker.</p>
+    <div class="vk-proj-tech">HTML · CSS · JavaScript</div>
+    <div class="vk-proj-btns"><a class="vk-proj-live" href="https://vanshkesar23.github.io/FIXMYWALLET/" target="_blank" rel="noopener">Live ↗</a><a class="vk-proj-gh" href="https://github.com/vanshkesar23/FIXMYWALLET" target="_blank" rel="noopener">GitHub</a></div>
+   </article>
+   <article class="vk-proj">
+    <div class="vk-proj-top"><span class="vk-proj-num">08</span><span class="vk-proj-badge">● LIVE</span></div>
+    <h3 class="vk-proj-title">Portfolio</h3>
+    <p class="vk-proj-desc">This website — projects, certificates and Vansh AI.</p>
+    <div class="vk-proj-tech">HTML · CSS · JavaScript</div>
+    <div class="vk-proj-btns"><a class="vk-proj-gh" href="https://github.com/vanshkesar23/vanshkesar23.github.io" target="_blank" rel="noopener">GitHub</a></div>
+   </article>
+  </div>
+
+<h2 id="vk-education" style="font-size:clamp(36px,6vw,56px)!important;line-height:1.05!important;color:#fff!important;margin:0 0 24px!important;font-weight:600!important">Educa<em style="color:#e03131!important;font-style:italic!important">tion</em></h2>
   <div class="vk-edu-grid" style="display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important;gap:16px!important;margin:0 0 56px!important">
    <div class="vk-edu" style="background:linear-gradient(160deg,#161616,#0d0d0d)!important;border:1px solid #333!important;border-radius:16px!important;padding:22px!important;box-shadow:0 12px 32px rgba(0,0,0,.55)!important;min-width:0!important">
     <div class="vk-edu-top" style="display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:12px!important;margin:0 0 12px!important"><div class="vk-edu-title" style="font-size:20px!important;line-height:1.25!important;color:#fff!important;font-weight:700!important">B.Tech Artificial Intelligence</div><span class="vk-year" style="background:#e03131!important;color:#fff!important;border-radius:999px!important;padding:4px 12px!important;font-size:13px!important;font-weight:700!important;white-space:nowrap!important;flex:none!important">2026 – 2030</span></div>
@@ -110,28 +213,6 @@
    <div class="vk-edu" style="background:linear-gradient(160deg,#161616,#0d0d0d)!important;border:1px solid #333!important;border-radius:16px!important;padding:22px!important;box-shadow:0 12px 32px rgba(0,0,0,.55)!important;min-width:0!important">
     <div class="vk-edu-top" style="display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:12px!important;margin:0 0 12px!important"><div class="vk-edu-title" style="font-size:20px!important;line-height:1.25!important;color:#fff!important;font-weight:700!important">Class 10</div><span class="vk-year" style="background:#e03131!important;color:#fff!important;border-radius:999px!important;padding:4px 12px!important;font-size:13px!important;font-weight:700!important;white-space:nowrap!important;flex:none!important">2024</span></div>
     <div class="vk-edu-school" style="font-size:17px!important;line-height:1.45!important;color:#e7e5e4!important">Kendriya Vidyalaya (KV), CBSE</div>
-   </div>
-  </div>
-
-  <h2 id="vk-projects" style="font-size:clamp(36px,6vw,56px)!important;line-height:1.05!important;color:#fff!important;margin:0 0 24px!important;font-weight:600!important">Proj<em style="color:#e03131!important;font-style:italic!important">ects</em></h2>
-  <div class="vk-project-grid" style="display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important;gap:16px!important;margin:0 0 56px!important">
-   <div class="vk-project" style="background:linear-gradient(160deg,#161616,#0d0d0d)!important;border:1px solid #333!important;border-radius:16px!important;padding:22px!important;box-shadow:0 12px 32px rgba(0,0,0,.55)!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:10px!important;box-sizing:border-box!important">
-    <div style="font-size:22px!important;line-height:1.2!important;color:#fff!important;font-weight:700!important;margin:0!important">Fitprint</div>
-    <div style="font-size:15px!important;line-height:1.45!important;color:#e7e5e4!important;margin:0!important">AI fit intelligence.</div>
-    <div style="font-size:14px!important;line-height:1.45!important;color:#ff8787!important;font-weight:700!important;letter-spacing:.04em!important;margin:0!important">TypeScript · Next.js</div>
-    <div style="display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin:auto 0 0!important;padding-top:6px!important"><a style="display:inline-block!important;border:1px solid #e03131!important;border-radius:999px!important;padding:9px 18px!important;margin:0!important;color:#fff!important;text-decoration:none!important;font-size:14px!important;font-weight:700!important;background:#e03131!important" href="https://fitprint-mu.vercel.app" target="_blank" rel="noopener">Live</a><a style="display:inline-block!important;border:1px solid #444!important;border-radius:999px!important;padding:9px 18px!important;margin:0!important;color:#fff!important;text-decoration:none!important;font-size:14px!important;font-weight:700!important;background:#111!important" href="https://github.com/vanshkesar23/Fitprint" target="_blank" rel="noopener">GitHub</a></div>
-   </div>
-   <div class="vk-project" style="background:linear-gradient(160deg,#161616,#0d0d0d)!important;border:1px solid #333!important;border-radius:16px!important;padding:22px!important;box-shadow:0 12px 32px rgba(0,0,0,.55)!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:10px!important;box-sizing:border-box!important">
-    <div style="font-size:22px!important;line-height:1.2!important;color:#fff!important;font-weight:700!important;margin:0!important">FIXMYWALLET</div>
-    <div style="font-size:15px!important;line-height:1.45!important;color:#e7e5e4!important;margin:0!important">Personal finance tracker.</div>
-    <div style="font-size:14px!important;line-height:1.45!important;color:#ff8787!important;font-weight:700!important;letter-spacing:.04em!important;margin:0!important">HTML · CSS · JavaScript</div>
-    <div style="display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin:auto 0 0!important;padding-top:6px!important"><a style="display:inline-block!important;border:1px solid #e03131!important;border-radius:999px!important;padding:9px 18px!important;margin:0!important;color:#fff!important;text-decoration:none!important;font-size:14px!important;font-weight:700!important;background:#e03131!important" href="https://vanshkesar23.github.io/FIXMYWALLET/" target="_blank" rel="noopener">Live</a><a style="display:inline-block!important;border:1px solid #444!important;border-radius:999px!important;padding:9px 18px!important;margin:0!important;color:#fff!important;text-decoration:none!important;font-size:14px!important;font-weight:700!important;background:#111!important" href="https://github.com/vanshkesar23/FIXMYWALLET" target="_blank" rel="noopener">GitHub</a></div>
-   </div>
-   <div class="vk-project" style="background:linear-gradient(160deg,#161616,#0d0d0d)!important;border:1px solid #333!important;border-radius:16px!important;padding:22px!important;box-shadow:0 12px 32px rgba(0,0,0,.55)!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:10px!important;box-sizing:border-box!important">
-    <div style="font-size:22px!important;line-height:1.2!important;color:#fff!important;font-weight:700!important;margin:0!important">Portfolio</div>
-    <div style="font-size:15px!important;line-height:1.45!important;color:#e7e5e4!important;margin:0!important">This website.</div>
-    <div style="font-size:14px!important;line-height:1.45!important;color:#ff8787!important;font-weight:700!important;letter-spacing:.04em!important;margin:0!important">HTML · CSS · JavaScript</div>
-    <div style="display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin:auto 0 0!important;padding-top:6px!important"><a style="display:inline-block!important;border:1px solid #444!important;border-radius:999px!important;padding:9px 18px!important;margin:0!important;color:#fff!important;text-decoration:none!important;font-size:14px!important;font-weight:700!important;background:#111!important" href="https://github.com/vanshkesar23/vanshkesar23.github.io" target="_blank" rel="noopener">GitHub</a></div>
    </div>
   </div>
 
@@ -239,7 +320,7 @@
   q=q.toLowerCase();
   if(/certif|award|hackathon/.test(q))return 'Vansh has 4 certificates: Hack the Constraint Hackathon 2026 — Certificate of Organizing (CODENEX CLUB, SRMIST, Nov 2026), StartupX Hackathon 2026 (Gamnexis, Sep 2026), Vibe Coding Workshop — Prompt to Paradigm (Aaruush, SRMIST, Sep 2026), and Iridescence 1.0 — Certificate of Participation (SRMIST, Sep 2026). He is also a 2× hackathon winner.';
   if(/in progress|in-progress|building|whatsapp|vansh ai assistant/.test(q))return 'In progress: Vansh AI Assistant — Vansh is building a personal WhatsApp AI assistant for everyday tasks. Status: in development.';
-  if(/project|work|fitprint|fixmywallet|build/.test(q))return 'Projects: Fitprint (AI fit intelligence), FIXMYWALLET (live demo: vanshkesar23.github.io/FIXMYWALLET/), and this Portfolio website. GitHub: github.com/vanshkesar23';
+  if(/project|work|fitprint|fixmywallet|build/.test(q))return 'Projects (all live): Job Application Tracker, Canteen Live Queue, URL Shortener Analytics, Notes Q&A RAG, Expense Splitter, Fitprint (AI fit intelligence), FIXMYWALLET, and this Portfolio. Try them in the Projects section at the top, or on GitHub: github.com/vanshkesar23';
   if(/educat|college|study|school|class|degree|srm/.test(q))return 'Education: B.Tech Artificial Intelligence (CINTEL), SRM Institute of Science and Technology, Kattankulathur, Chennai (2026-2030). Before that, Class 12 at Vidyamandir Competitive Hr Sec School (JKBOSE, 2026) and Class 10 at Kendriya Vidyalaya (KV) (CBSE, 2024).';
   if(/contact|email|linkedin|github|instagram|reach/.test(q))return 'Contact: Email vk6092@srmist.edu.in · LinkedIn linkedin.com/in/vanshkesar · GitHub github.com/vanshkesar23 · Instagram @vanshkesar_01 · Portfolio vanshkesar23.github.io';
   if(/skill|tech|stack|code/.test(q))return 'Skills: Python, C, JavaScript, TypeScript, HTML/CSS, React, Next.js, Tailwind CSS, Framer Motion, Git/GitHub, Vercel, and AI/ML.';
@@ -257,8 +338,8 @@
 <!-- MENU dropdown -->
 <div id="vk-menu-panel" style="display:none;position:fixed!important;top:64px!important;left:16px!important;z-index:99998!important;background:#111!important;border:1px solid #333!important;border-radius:16px!important;padding:10px!important;box-shadow:0 20px 60px rgba(0,0,0,.65)!important;min-width:200px!important;box-sizing:border-box!important">
  <button type="button" data-vk-target="about" style="display:block!important;width:100%!important;text-align:left!important;background:none!important;border:0!important;color:#fff!important;padding:11px 14px!important;font:600 15px system-ui,sans-serif!important;cursor:pointer!important;border-radius:10px!important;margin:0!important">About</button>
- <button type="button" data-vk-target="vk-education" style="display:block!important;width:100%!important;text-align:left!important;background:none!important;border:0!important;color:#fff!important;padding:11px 14px!important;font:600 15px system-ui,sans-serif!important;cursor:pointer!important;border-radius:10px!important;margin:0!important">Education</button>
  <button type="button" data-vk-target="vk-projects" style="display:block!important;width:100%!important;text-align:left!important;background:none!important;border:0!important;color:#fff!important;padding:11px 14px!important;font:600 15px system-ui,sans-serif!important;cursor:pointer!important;border-radius:10px!important;margin:0!important">Projects</button>
+ <button type="button" data-vk-target="vk-education" style="display:block!important;width:100%!important;text-align:left!important;background:none!important;border:0!important;color:#fff!important;padding:11px 14px!important;font:600 15px system-ui,sans-serif!important;cursor:pointer!important;border-radius:10px!important;margin:0!important">Education</button>
  <button type="button" data-vk-target="vk-in-progress" style="display:block!important;width:100%!important;text-align:left!important;background:none!important;border:0!important;color:#fff!important;padding:11px 14px!important;font:600 15px system-ui,sans-serif!important;cursor:pointer!important;border-radius:10px!important;margin:0!important">In Progress</button>
  <button type="button" data-vk-target="vk-skills" style="display:block!important;width:100%!important;text-align:left!important;background:none!important;border:0!important;color:#fff!important;padding:11px 14px!important;font:600 15px system-ui,sans-serif!important;cursor:pointer!important;border-radius:10px!important;margin:0!important">Skills</button>
  <button type="button" data-vk-target="vk-certificates" style="display:block!important;width:100%!important;text-align:left!important;background:none!important;border:0!important;color:#fff!important;padding:11px 14px!important;font:600 15px system-ui,sans-serif!important;cursor:pointer!important;border-radius:10px!important;margin:0!important">Certificates</button>
