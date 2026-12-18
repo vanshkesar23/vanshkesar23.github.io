@@ -189,18 +189,7 @@
  if(window.MutationObserver){var root=document.getElementById('root');if(root){new MutationObserver(tick).observe(root,{childList:true,subtree:true});new MutationObserver(fixHeader).observe(root,{attributes:true,attributeFilter:['class','style'],subtree:true});}}
  fixHeader();var vkHdrN=0;var vkHdrT=setInterval(function(){fixHeader();if(++vkHdrN>60)clearInterval(vkHdrT);},50);setInterval(fixHeader,1000);
  document.querySelectorAll('#vk-extra .vk-cert').forEach(function(a){
-  a.addEventListener('click',function(e){e.preventDefault();var src=a.querySelector('img').src,title=a.getAttribute('data-title');var w=window.open('','_blank');if(w){w.document.write('<title>'+title+'</title><body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh"><img src="'+src+'" style="max-width:100%;max-height:100vh"><style id="vk-scroll-anim">
-@keyframes vkScrollBounce{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(8px);opacity:1}}
-@keyframes vkScrollLine{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
-.hero-scroll{position:absolute!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
-.hero-scroll-text{display:block!important;text-align:center!important;text-indent:.2em!important;animation:vkScrollBounce 1.8s ease-in-out infinite!important;will-change:transform,opacity}
-.hero-scroll-line{transform-origin:top center!important;animation:vkScrollLine 1.8s ease-in-out infinite!important;will-change:transform,opacity}
-@media (prefers-reduced-motion:reduce){.hero-scroll-text,.hero-scroll-line{animation:none!important}}
-</style>
-<script>
-(function(){function fix(){document.querySelectorAll('.hero-scroll').forEach(function(c){c.style.setProperty('left','50%','important');c.style.setProperty('transform','translateX(-50%)','important');c.style.setProperty('align-items','center','important');c.style.setProperty('text-align','center','important');});document.querySelectorAll('.hero-scroll-text').forEach(function(e){e.style.setProperty('animation','vkScrollBounce 1.8s ease-in-out infinite','important');e.style.setProperty('text-align','center','important');e.style.setProperty('text-indent','.2em','important');});document.querySelectorAll('.hero-scroll-line').forEach(function(e){e.style.setProperty('animation','vkScrollLine 1.8s ease-in-out infinite','important');e.style.setProperty('transform-origin','top center','important');});}fix();setInterval(fix,1000);})();
-</script>
-</body>');w.document.close();}});
+  a.addEventListener('click',function(e){e.preventDefault();var src=a.querySelector('img').src,title=a.getAttribute('data-title');var w=window.open('','_blank');if(w){w.document.write('<title>'+title+'</title><body style="margin:0;background:#111;display:grid;place-items:center;min-height:100vh"><img src="'+src+'" style="max-width:100%;max-height:100vh"></body>');w.document.close();}});
  });
 })();
 </script>
@@ -291,5 +280,38 @@
  });
 })();
 </script>
+<!-- vk-scroll-indicator -->
+<style>
+#root .hero-scroll{display:none!important}
+@keyframes vkOwnScrollBounce{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(8px);opacity:1}}
+@keyframes vkOwnScrollLine{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+#vk-scroll-ind{position:fixed!important;left:50%!important;right:auto!important;bottom:26px!important;transform:translateX(-50%)!important;z-index:8000!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important;pointer-events:none!important;margin:0!important;padding:0!important;transition:opacity .3s ease!important}
+#vk-scroll-ind .vk-scroll-txt{display:block!important;font:500 12px/1 Inter,system-ui,sans-serif!important;letter-spacing:.35em!important;padding-left:.35em!important;color:#d6d3d1!important;text-align:center!important;animation:vkOwnScrollBounce 1.8s ease-in-out infinite!important;will-change:transform,opacity}
+#vk-scroll-ind .vk-scroll-ln{display:block!important;width:1px!important;height:44px!important;background:#e03131!important;transform-origin:top center!important;animation:vkOwnScrollLine 1.8s ease-in-out infinite!important;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){#vk-scroll-ind .vk-scroll-txt,#vk-scroll-ind .vk-scroll-ln{animation:none!important}}
+</style>
+<div id="vk-scroll-ind" aria-hidden="true"><span class="vk-scroll-txt">SCROLL</span><span class="vk-scroll-ln"></span></div>
+<script>
+(function(){
+ var ind=document.getElementById('vk-scroll-ind');
+ function hideOld(){
+  document.querySelectorAll('#root .hero-scroll').forEach(function(el){el.style.setProperty('display','none','important');});
+  document.querySelectorAll('#root .hero *').forEach(function(el){
+   if(el.children.length===0 && /^scroll$/i.test((el.textContent||'').trim())){
+    var t=el.parentElement||el; t.style.setProperty('display','none','important');
+   }
+  });
+  document.querySelectorAll('#root .hero,#root .hero-heading,#root .hero-subtitle').forEach(function(el){
+   el.style.setProperty('opacity','1','important');el.style.setProperty('visibility','visible','important');
+   el.style.setProperty('transition-delay','0s','important');el.style.setProperty('animation-delay','0s','important');
+  });
+ }
+ function onScroll(){ if(ind) ind.style.setProperty('opacity', window.scrollY>80?'0':'1','important'); }
+ hideOld(); onScroll();
+ var n=0,t=setInterval(function(){hideOld();if(++n>40)clearInterval(t);},250);
+ window.addEventListener('scroll',onScroll,{passive:true});
+})();
+</script>
+<!-- /vk-scroll-indicator -->
 </body>
 </html>
