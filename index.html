@@ -1,20 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Vansh Kesar — Student, Builder, AI Explorer. Portfolio showcasing projects in AI, web development, and design." />
-    <meta name="theme-color" content="#000000" />
-    <title>Vansh Kesar — Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/assets/index-qd2MtX4Z.js"></script>
-    <script defer src="/assets/project-descriptions.js"></script>
-    <script type="module" src="/assets/vansh-ai.js?5"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-B_U6jQnj.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Vansh Kesar — B.Tech Artificial Intelligence student at SRM Institute of Science and Technology, Kattankulathur. Web developer at CODENEX CLUB, hackathon winner, building with AI and modern web technologies." />
+<meta name="theme-color" content="#000000" />
+<title>Vansh Kesar — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#050505; --text:#f5f2ee; --muted:#a49e97; --accent:#ff4d3d;
+    --line:rgba(245,242,238,.14); --card:#0d0d0d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .serif{font-family:'Playfair Display',serif}
+  .accent{color:var(--accent);font-style:italic}
+  .eyebrow{font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--muted)}
+  section{max-width:1080px;margin:0 auto;padding:96px 24px}
+  /* Nav */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+    padding:18px 28px;background:rgba(5,5,5,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  header .brand{font-family:'Playfair Display',serif;font-size:1.15rem}
+  nav{display:flex;gap:28px;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase}
+  nav a{color:var(--muted);transition:color .25s}
+  nav a:hover{color:var(--text)}
+  .chat-btn{border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;transition:border-color .25s,color .25s}
+  .chat-btn:hover{border-color:var(--accent);color:var(--accent)}
+  @media(max-width:720px){nav{display:none}}
+  /* Hero */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:140px}
+  .hero h1{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(3.4rem,11vw,8.5rem);line-height:1.02}
+  .hero .role{margin-top:26px;font-size:clamp(.8rem,2vw,1rem);letter-spacing:.4em;text-transform:uppercase;color:var(--muted)}
+  .hero .sub{margin-top:22px;max-width:560px;color:var(--muted);font-size:1.05rem;font-weight:300}
+  .hero .cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 28px;border-radius:999px;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;transition:all .25s}
+  .btn-solid{background:var(--accent);color:#fff}
+  .btn-solid:hover{opacity:.85}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--text)}
+  .scroll-cue{margin-top:72px;font-size:.7rem;letter-spacing:.4em;color:var(--muted);text-transform:uppercase}
+  /* About */
+  .about p{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.45;font-weight:500;max-width:900px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+  .fact{background:var(--bg);padding:26px}
+  .fact .k{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .fact .v{margin-top:8px;font-size:1.02rem}
+  /* Skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:44px}
+  .skill-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .skill-card h3{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .tags{margin-top:18px;display:flex;flex-wrap:wrap;gap:9px}
+  .tag{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--text)}
+  /* Achievements */
+  .ach-list{margin-top:44px;border-top:1px solid var(--line)}
+  .ach{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:28px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .ach h3{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:600}
+  .ach p{color:var(--muted);max-width:520px;font-weight:300}
+  .ach .when{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+  /* Contact */
+  .contact{text-align:left}
+  .contact h2{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4.4rem);font-weight:600;line-height:1.12;margin-top:18px}
+  .contact .note{margin-top:20px;color:var(--muted);max-width:560px;font-weight:300}
+  .links{margin-top:42px;display:flex;flex-direction:column;gap:6px}
+  .links a{font-family:'Playfair Display',serif;font-size:clamp(1.25rem,3vw,1.8rem);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;transition:color .25s}
+  .links a:hover{color:var(--accent)}
+  .links a span{font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);align-self:center}
+  footer{border-top:1px solid var(--line);padding:34px 28px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}
+  footer .fl{display:flex;gap:24px;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase}
+  footer a:hover{color:var(--text)}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top">Vansh Kesar</a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="chat-btn" href="#contact">Let's Chat →</a>
+</header>
+
+<section class="hero" id="top">
+  <p class="eyebrow">B.Tech Artificial Intelligence · SRMIST '30</p>
+  <h1>Vansh <span class="accent">Kesar</span></h1>
+  <p class="role">Student · Builder · AI Explorer</p>
+  <p class="sub">First-year AI student at SRM Institute of Science and Technology, Kattankulathur. I build real products with AI and modern web technologies — and I learn by shipping.</p>
+  <div class="cta">
+    <a class="btn btn-solid" href="#contact">Get in touch</a>
+    <a class="btn btn-ghost" href="https://github.com/vanshkesar23" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <p class="scroll-cue">Scroll ↓</p>
+</section>
+
+<section class="about reveal" id="about">
+  <p class="eyebrow" style="margin-bottom:28px">About</p>
+  <p>I'm a <span class="accent">Computer Intelligence</span> student at SRM Institute of Science &amp; Technology, passionate about building real products with AI, code, and design — turning curiosity into things that <span class="accent">work</span>.</p>
+  <div class="facts">
+    <div class="fact"><p class="k">Degree</p><p class="v">B.Tech, Artificial Intelligence (CINTEL)</p></div>
+    <div class="fact"><p class="k">University</p><p class="v">SRMIST, Kattankulathur, Chennai</p></div>
+    <div class="fact"><p class="k">Batch</p><p class="v">2026 – 2030</p></div>
+    <div class="fact"><p class="k">Currently</p><p class="v">Web Developer, CODENEX CLUB</p></div>
+  </div>
+</section>
+
+<section class="reveal" id="skills">
+  <p class="eyebrow">Skills</p>
+  <div class="skill-grid">
+    <div class="skill-card">
+      <h3>Languages</h3>
+      <div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">HTML5</span><span class="tag">CSS3</span></div>
+    </div>
+    <div class="skill-card">
+      <h3>Web Development</h3>
+      <div class="tags"><span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">Tailwind CSS</span><span class="tag">Framer Motion</span></div>
+    </div>
+    <div class="skill-card">
+      <h3>Tools &amp; Platforms</h3>
+      <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Vercel</span></div>
+    </div>
+    <div class="skill-card">
+      <h3>Exploring</h3>
+      <div class="tags"><span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">Computational Biology</span><span class="tag">AI Research</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="achievements">
+  <p class="eyebrow">Achievements &amp; Experience</p>
+  <div class="ach-list">
+    <div class="ach">
+      <div><h3>2× Hackathon Winner</h3><p>Won two hackathons building AI and web products under time pressure, across domains like fintech, healthcare, and fashion tech.</p></div>
+      <p class="when">2026</p>
+    </div>
+    <div class="ach">
+      <div><h3>Web Developer — CODENEX CLUB</h3><p>Building and maintaining web experiences for the club at SRMIST Kattankulathur.</p></div>
+      <p class="when">2026 — Present</p>
+    </div>
+    <div class="ach">
+      <div><h3>Vibe Coding Workshop</h3><p>Microsoft &amp; Infosys collaboration workshop on AI-assisted development.</p></div>
+      <p class="when">Certification</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact reveal" id="contact">
+  <p class="eyebrow">Contact</p>
+  <h2>Let's build<br/>something <span class="accent">together.</span></h2>
+  <p class="note">Open to hackathon teams, research collaborations, internships, and interesting ideas. The fastest way to reach me is email.</p>
+  <div class="links">
+    <a href="mailto:vk6092@srmist.edu.in">vk6092@srmist.edu.in <span>Email</span></a>
+    <a href="https://github.com/vanshkesar23" target="_blank" rel="noopener">github.com/vanshkesar23 <span>GitHub</span></a>
+    <a href="https://www.linkedin.com/in/vanshkesar/" target="_blank" rel="noopener">linkedin.com/in/vanshkesar <span>LinkedIn</span></a>
+    <a href="https://www.instagram.com/vanshkesar_01" target="_blank" rel="noopener">@vanshkesar_01 <span>Instagram</span></a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Vansh Kesar. All rights reserved.</p>
+  <div class="fl">
+    <a href="https://github.com/vanshkesar23" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:vk6092@srmist.edu.in">Email</a>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+<script type="module" src="/assets/vansh-ai.js?5"></script>
+</body>
 </html>
