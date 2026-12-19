@@ -1,8 +1,5 @@
 (() => {
-  const projects = {
-    FitPrint: `FitPrint fixes one of online shopping's most annoying problems: your size changes when the brand changes. The same body can be a Medium at Zara and a Large at Nike or H&M because every brand follows its own size chart. FitPrint lets you build your body profile by entering measurements manually or using an AI body scan. Our system matches your measurements with brand specific size charts and tells you exactly what size to pick for each brand. For example, it can tell you Zara M while recommending Nike L for the same person. The current version covers 50+ top brands, making size guessing a thing of the past.`,
-    FixMyWallet: `FixMyWallet tackles a very Gen Z problem: spending money is easy, but knowing where it went is not. Instead of showing users another boring expense tracker, we turn their transactions into interactive financial cases. Upload your transaction history and the system can turn moments like a late night food delivery or an impulse purchase into cases you have to solve. Solving them helps you understand your spending habits, remember what you actually spent on, and earn XP along the way. Your XP can then unlock rewards and coupons, bringing the fun of apps like Google Pay into personal finance.`,
-  };
+  const projects = {};
 
   function cleanDashPunctuation() {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
