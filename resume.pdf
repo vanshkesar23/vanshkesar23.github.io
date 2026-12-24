@@ -1,74 +1,100 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<<
-/F1 2 0 R /F2 3 0 R
->>
+<< /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
->>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
 endobj
 4 0 obj
-<<
-/Contents 8 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 7 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
->>
+<< /Length 5412 >>
+stream
+BT /F2 20 Tf 226 790 Td (VANSH KESAR) Tj ET
+BT /F1 9 Tf 66 770 Td (+91 8082105021 | vk6092@srmist.edu.in | vanshkesar23@gmail.com | Chennai, India) Tj ET
+BT /F1 9 Tf 66 757 Td (linkedin.com/in/vanshkesar | github.com/vanshkesar23 | vanshkesar.in) Tj ET
+BT /F2 11 Tf 48 730 Td (SUMMARY) Tj ET
+0.6 w 48 726 m 547 726 l S
+BT /F1 9.5 Tf 48 714 Td (First-year B.Tech Artificial Intelligence student at SRMIST building AI and web products with Python,) Tj ET
+BT /F1 9.5 Tf 48 701.5 Td (JavaScript, React and Next.js. Web Developer at CODENEX CLUB with 8 live projects and 1st Rank in UI Design at) Tj ET
+BT /F1 9.5 Tf 48 689.0 Td (the SRM UI Hackathon. Seeking an AI / web development internship.) Tj ET
+BT /F2 11 Tf 48 668.5 Td (EDUCATION) Tj ET
+0.6 w 48 664.5 m 547 664.5 l S
+BT /F1 9.5 Tf 48 652.5 Td (B.Tech, Artificial Intelligence \(CINTEL\), 2026 to 2030. SRM Institute of Science and Technology \(SRMIST\),) Tj ET
+BT /F1 9.5 Tf 48 640.0 Td (Kattankulathur, Chennai.) Tj ET
+BT /F1 9.5 Tf 48 627.5 Td (Class 12, Science \(PCM\), JKBOSE 2026, Vidyamandir Competitive Higher Secondary School.) Tj ET
+BT /F1 9.5 Tf 48 615.0 Td (Class 10, CBSE 2024, Kendriya Vidyalaya \(KV\).) Tj ET
+BT /F2 11 Tf 48 594.5 Td (SKILLS) Tj ET
+0.6 w 48 590.5 m 547 590.5 l S
+BT /F1 9.5 Tf 48 578.5 Td (Languages: Python, C, JavaScript, TypeScript) Tj ET
+BT /F1 9.5 Tf 48 566.0 Td (Frontend: React, Next.js, Tailwind CSS, HTML5, CSS3) Tj ET
+BT /F1 9.5 Tf 48 553.5 Td (Tools: Git, GitHub, VS Code, Vercel) Tj ET
+BT /F1 9.5 Tf 48 541.0 Td (AI/ML: Machine Learning basics, RAG / TF-IDF retrieval) Tj ET
+BT /F2 11 Tf 48 520.5 Td (PROJECTS) Tj ET
+0.6 w 48 516.5 m 547 516.5 l S
+BT /F2 9.5 Tf 48 504.5 Td (Fog Vision) Tj ET
+BT /F1 9 Tf 112 504.5 Td (WebGL2, JavaScript | Live: vanshkesar23.github.io/fog-vision) Tj ET
+BT /F1 9.5 Tf 56 492.0 Td (- On-device image dehazing using Dark Channel Prior with guided filtering, running fully in the browser.) Tj ET
+BT /F2 9.5 Tf 48 480.0 Td (Job Application Tracker) Tj ET
+BT /F1 9 Tf 185 480.0 Td (HTML, CSS, JavaScript | Live: vanshkesar23.github.io/job-application-tracker) Tj ET
+BT /F1 9.5 Tf 56 467.5 Td (- Track applications through an Applied to Offer pipeline with filters, notes and follow-up dates; data saved) Tj ET
+BT /F1 9.5 Tf 56 455.5 Td (  locally.) Tj ET
+BT /F2 9.5 Tf 48 443.5 Td (Canteen Live Queue) Tj ET
+BT /F1 9 Tf 157 443.5 Td (HTML, CSS, JavaScript | Live: vanshkesar23.github.io/canteen-live-queue) Tj ET
+BT /F1 9.5 Tf 56 431.0 Td (- Canteen pre-order app with token numbers, live queue position, estimated wait and an admin queue screen.) Tj ET
+BT /F2 9.5 Tf 48 419.0 Td (URL Shortener with Analytics) Tj ET
+BT /F1 9 Tf 213 419.0 Td (HTML, CSS, JavaScript | Live: vanshkesar23.github.io/url-shortener-analytics) Tj ET
+BT /F1 9.5 Tf 56 406.5 Td (- Short links with click analytics, per-day charts, QR codes and custom expiry.) Tj ET
+BT /F2 9.5 Tf 48 394.5 Td (Notes Q&A \(RAG\)) Tj ET
+BT /F1 9 Tf 140 394.5 Td (JavaScript, TF-IDF retrieval | Live: vanshkesar23.github.io/notes-qa-rag) Tj ET
+BT /F1 9.5 Tf 56 382.0 Td (- Ask questions from your notes and get answers with source citations and a generated quiz, running in the) Tj ET
+BT /F1 9.5 Tf 56 370.0 Td (  browser.) Tj ET
+BT /F2 9.5 Tf 48 358.0 Td (Expense Splitter) Tj ET
+BT /F1 9 Tf 146 358.0 Td (HTML, CSS, JavaScript | Live: vanshkesar23.github.io/expense-splitter) Tj ET
+BT /F1 9.5 Tf 56 345.5 Td (- Split group expenses into the fewest settlements with a greedy algorithm; money handled in integer paise,) Tj ET
+BT /F1 9.5 Tf 56 333.5 Td (  with UPI links.) Tj ET
+BT /F2 9.5 Tf 48 321.5 Td (Fitprint, AI fit intelligence) Tj ET
+BT /F1 9 Tf 218 321.5 Td (Next.js, React, TypeScript, Tailwind CSS | Live: vanshkesar.in/Fitprint) Tj ET
+BT /F1 9.5 Tf 56 309.0 Td (- Fashion-tech product for personal size profiles across 73 brands, with brand comparison and size) Tj ET
+BT /F1 9.5 Tf 56 297.0 Td (  recommendations.) Tj ET
+BT /F2 9.5 Tf 48 285.0 Td (FixMyWallet) Tj ET
+BT /F1 9 Tf 118 285.0 Td (HTML, CSS, JavaScript | Live: vanshkesar23.github.io/FIXMYWALLET) Tj ET
+BT /F1 9.5 Tf 56 272.5 Td (- Personal finance tracker for income and expenses with local storage.) Tj ET
+BT /F2 11 Tf 48 252.5 Td (EXPERIENCE) Tj ET
+0.6 w 48 248.5 m 547 248.5 l S
+BT /F2 9.5 Tf 48 236.5 Td (Web Developer, CODENEX CLUB, SRMIST) Tj ET
+BT /F1 9 Tf 252 236.5 Td (2026 to Present) Tj ET
+BT /F1 9.5 Tf 56 224.0 Td (- Building and maintaining club web projects with JavaScript, React and Tailwind CSS; shipping live,) Tj ET
+BT /F1 9.5 Tf 56 212.0 Td (  responsive pages for club events and members.) Tj ET
+BT /F1 9.5 Tf 56 200.0 Td (- Organizing team member and host/anchor for Hack the Constraint Hackathon 2026 \(5 to 6 Nov 2026\).) Tj ET
+BT /F2 11 Tf 48 180.0 Td (ACHIEVEMENTS) Tj ET
+0.6 w 48 176.0 m 547 176.0 l S
+BT /F1 9.5 Tf 56 164.0 Td (- 1st Rank, UI Design Category, SRM UI Hackathon.) Tj ET
+BT /F1 9.5 Tf 56 152.0 Td (- Introduction to Artificial Intelligence, Infosys Springboard \(Dec 2026\).) Tj ET
+BT /F1 9.5 Tf 56 140.0 Td (- Certificate of Organizing, Hack the Constraint Hackathon 2026, CODENEX CLUB, SRMIST \(Nov 2026\).) Tj ET
+BT /F1 9.5 Tf 56 128.0 Td (- StartupX Hackathon 2026, Gamnexis \(Sep 2026\).) Tj ET
+BT /F1 9.5 Tf 56 116.0 Td (- Vibe Coding Workshop: Prompt to Paradigm, Aaruush, SRMIST \(Sep 2026\).) Tj ET
+BT /F1 9.5 Tf 56 104.0 Td (- Iridescence 1.0, Certificate of Participation, SRMIST \(Sep 2026\).) Tj ET
+endstream
 endobj
 5 0 obj
-<<
-/PageMode /UseNone /Pages 7 0 R /Type /Catalog
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 6 0 obj
-<<
-/Author (Vansh Kesar) /CreationDate (D:20261218183028+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261218183028+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (Vansh Kesar Resume) /Trapped /False
->>
-endobj
-7 0 obj
-<<
-/Count 1 /Kids [ 4 0 R ] /Type /Pages
->>
-endobj
-8 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2957
->>
-stream
-Gau`V>Bef4&q9;QR&@:S3T0[MgqISk8OGfs"d4&4Po!jZTZ4I`E`2Vb5Q6UP/uF;TUabpKL_8&oRVtC782<HN^P;S&_uPQ[3&i\/0O]26L99,_lp5:Zm`.D!f$Z90bHWW,4KkaKQ>bgXn7,aPbfB1V#@l.1Fq\A@-5aJ`cno9WL?E9*D*%If0SJ/&l[3X[Vk$,SruQpP@JF2CX>[ob^Yn!>0t7T"O#M"ubuoR%`MP)+9g^^Yh_N?J$sdp"7QCcLc'"a)=o",>U%U\mTBf5#clF./!JS&WDtsHRJ*6+2q,bjOQ4&\,KuT;K7O6)'G;L]&[/LuaKLK(+`bWiQ':L2"eY/IcN%Ci<(%2f7j#@eJ4D).mBSPJm>?W)QjGnsGO]W,rEj2o[%JcBJ8MO*PX0t2P&_cSE/6uAhMXLjEXfA4dmc#<!IXPLsVDNKd:1ZKWh3&FJ)dJr)[JGC!EBH+_WEIDq4a=b#-Q<Zi5JKij(GXQ+%e$tmrY!%T;u\JYnt1go=2npTgnnQ)0XR]4j,!511o:s-FJoX_0S'uUm$7g67*$fCUPOnD&l?Y<&^j&I&MWF@FU(8N'eD[YO.k)-P(`<i8!*6t/-:sO"*t;,Vdbf9FZ:Q=A.W^GM)t8X$&!+ZT=W`:r@,,B\HZEGK2;-27VP?&*2n;UWH6ql#4:9t@G.C\&\Fr]R.!ua,KDZ^!I^-d!J]!%(OO6V30@Pa'.U90LW:[M,8,sD(j81/SO?6dBu#:O+-r\BdSP\LF6"Cc[-,-hH;uWr5.s"LY1g!dpYpRiTlnV-H\0qr]RRuM]LN:*('.^72V47FEj=7j8SoXJIOQP`8Yn#HP)/dj9Y@@4]B@(,n)jSgag$4-^ntN?G53D>79DB([fditaS!@AS(;EG0m1s!)\[^g\tq'UB=67k_j?@CZHWglq)kC?jDd-#"VZT_OP[hs?tqT1"N^C2dO6,3EH94c]Qmk>;^)@a71g^7$XTGY()pn'l#NgsW?&L]*K`J)0'`nODJGO*Z^^]0g-%DU4hMVRrfjm?>;I;WY'PH*]W?LhKoZ[m_ouuVj(fE*8W4-j*85+s;=q:r]43ajTHF_XO<u.0;k0XTRRUNV;0R4'\hcS9V;'^Z]6'M?C8X(Z7(bQ7:MCG^2C5$/(D2%=;`h[A6CaA%HI[#m+=B2:p3M@.`jMhWd$ppYNoO,ki"tlW$%AIq-k8fVk*$:_*_F?T):SM911ZNQe/$_*HSqK6:,?(fhnjCB%K!QSNd-H):_Ko3;^kE]ApFe/_JK1%Te<eZK/st_c[&>l^:1NNBN^f$>(AsSL%T0WbRb`m3%d[C\/q<KKG<<?*mi.EZ34^tGcq;#l5lJgec;8'@)<N`4j5r#R=U>gc2sNFId8fP@Dej0pX9^n.QF3tA/gJR($"c'd:N@;UsgB&&P9G"CW7I?^$MV!Tu.?Cr$3:K/'B+P&AcctL)^k>b+DaTe\eK(hC,b>B5D1h?'8o)?Fm1JP&XGS6Y[M<CZT"9(X*C/MT1;;l)6n6ehtB%eh)G7ro6j`cD0<!Ik5Ts(nRWp_!W<9LS7fH==MSWS<iK1ncMjqk?-R0ZkuS<r?@l_&4?jA\$q_SA1XL<N%n<hh6I;Z)%<_p'st'1DUU"+*u[QP+i.e5jU6X0gg`!7)NZA9/ukM_!lj@r_m\An+RC<$+K379;>u;'"YJqBER]"YQL(3<6"sFgf"$b^:E$[[N'1;?V!$MP)5iIYLU)6PZBBSZ]u(AD+s&0?Wq'G`"^.9M8``!0XD;;+@0dBsWQbIcC(eNgd?e_AJ7JU4USR>H<]dM]4W$jjN]@/9J24j(OD$+_EI/pN>(1Or!a>)lOj?a<OCt\"!cP[I'i=!/OSb6J]r;!s'GYb.66.hg-mV^s-A2d)rC\469U/5`%#S;c1!lO1j"F>#$^9u8;9$Z/2lBo7L!/^A=!I[@o]L_HQPS-tQsFR8A$R*c?1[_5\WXW*P3fl@NbU^mr#cGD``mE/dJ'])Xo(r:=^J8g[i>]39ab91QH)t)?iGRR=gBm)cN=LT'=1\GBd:((peue?UL=,OJJX0cUerf,VWWc5%lr`)j/M/.<\?Hu1RdA=#+3".nRaeYANG1'86VJ4aIb8(M:f'+XGmiBN%pmI?j8i^gY\tSdk,u5b!JjWLoB)HT2?8)Lhh#j"VQenN_eYq&>oi*_?<FK+ZGOCEYEjP'2l\fX?+lJY:dG`&AO0r]"Zo-o8&6^,Q;^:X4>0G\i^[oDa_>P@Ek\LH7`Fh3R%1>QCB%ugCP;`Hon[>&Js07g(D[cEI4:_VW[>J8rlM,;&,T`ZC2dpW<4S(-`>LNWQ[@g:_MCC:K@6?PKZRh]tT/LVJGR"+-5(#ZftPm`9??CXVWb;1&!/W8)8)rIt)>.HCa"1'XRK2Wo><W_C;@;(aKEM7hW/a!j%qQl9LHNjl+BL0bqZ,nI1d9@S/tr+kY4N;h*8%XNn;u:;>ODDf=Kb?]Jt[s6)Y4W>iGYT%0Usnhd(]Qs?8S@K3=U$$iYie_Tm#`(NjH>XB7>=Ddj2;2)8qT4TB!$sOqNc*4-iZ6:h1kK!Rbr%Z%<"96R%K;]X30*.<8o-tq*4oAYiS3DNeA^=m/;P,\7V0Rg;Xubg67fbC+ejHF6#"0gdZ\ng[i9+;af,O.4HS;uDQO>u($2[5]/D$d;FCiE:c,B\j%Ml-<C?3nKQ&)hf8l1.N9!YtP!%#$fNb"IakNT[+EqB9!dUUpJHT@tR543Ts4(k,UD)TcNqp4,\0hh?3lWq,CpABM7]lH94NR\uFc-oR[2Vq?bb'R5Tm+&g./T5Bcnn(4BgWI%h$!_sZS<;C+jYPHpH_$:M+C#W6\$\JdoC86e$2qtdGuoW1YHb:q8b4KODt[JCO`[L)#/6u4/t\rm#@-'4(ir$F)_VLF+WJJ.g55<na<q_;^=$oFhQu$Dc9ds)l@t1ic*'./dN<<B/79>EpU4F>1VETL^\VOF~>endstream
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 xref
-0 9
+0 7
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000524 00000 n 
-0000000592 00000 n 
-0000000875 00000 n 
-0000000934 00000 n 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000005715 00000 n 
+0000005785 00000 n 
 trailer
-<<
-/ID 
-[<303f237b69f39d3338208c2bfba48913><303f237b69f39d3338208c2bfba48913>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 6 0 R
-/Root 5 0 R
-/Size 9
->>
+<< /Size 7 /Root 1 0 R >>
 startxref
-3982
+5860
 %%EOF
