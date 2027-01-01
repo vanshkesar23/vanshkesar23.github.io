@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VANSH X — Coming Soon</title>
+<meta name="description" content="VANSH X is an AI assistant that talks like a friend, in your language. Coming soon, by Vansh Kesar.">
+<style>
+  :root{
+    --bg:#060708;
+    --panel:#0c0d0f;
+    --panel-2:#14161a;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.14);
+    --text:#f7f8f8;
+    --muted:#a7abb3;
+    --faint:#6e727b;
+    --accent:#bfe83a;
+    --accent-ink:#141a02;
+    --error:#ff8a7a;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100svh;
+    display:flex;flex-direction:column;
+    line-height:1.55;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+
+  /* background graphics: fine grid + soft lime glow + vignette */
+  .backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .backdrop::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(to right,rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:72px 72px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+  }
+  .backdrop::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(640px 420px at 78% 18%,rgba(198,241,53,.10),transparent 65%),
+      radial-gradient(520px 380px at 12% 8%,rgba(255,255,255,.05),transparent 65%),
+      radial-gradient(ellipse 120% 90% at 50% 110%,transparent 55%,rgba(0,0,0,.55) 100%);
+  }
+  header,main,footer{position:relative;z-index:1}
+
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px clamp(20px,5vw,56px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.12em;font-size:14px}
+  .logo-mark{
+    width:26px;height:26px;border-radius:7px;background:var(--accent);
+    display:grid;place-items:center;color:var(--accent-ink);
+    font-size:14px;font-weight:800;letter-spacing:0;
+  }
+  .logo .x{color:var(--accent)}
+  .header-note{font-size:13px;color:var(--muted)}
+  .header-note strong{color:var(--text);font-weight:600}
+
+  main{flex:1;width:100%}
+  .hero{
+    width:100%;max-width:1240px;margin:0 auto;
+    padding:clamp(40px,7vh,84px) clamp(20px,5vw,56px) 72px;
+    display:grid;
+    grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+    gap:clamp(40px,6vw,88px);
+    align-items:center;
+  }
+  .section{width:100%;max-width:1240px;margin:0 auto;padding:72px clamp(20px,5vw,56px)}
+  .section-head{max-width:640px;margin-bottom:40px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .section-head h2{margin-top:14px;font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  .section-head p{margin-top:14px;color:var(--muted);font-size:16px}
+  .cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .cap{background:var(--panel);padding:28px 24px;transition:background .15s ease}
+  .cap:hover{background:var(--panel-2)}
+  .cap svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .cap h3{margin-top:16px;font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .cap p{margin-top:7px;font-size:13.5px;color:var(--muted);line-height:1.55}
+  .banner{
+    border:1px solid rgba(198,241,53,.28);border-radius:20px;
+    background:radial-gradient(560px 300px at 85% 0%,rgba(198,241,53,.14),transparent 65%),var(--panel);
+    padding:clamp(36px,6vw,64px);
+    display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;
+  }
+  .banner h2{font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1.12}
+  .banner h2 .x{color:var(--accent)}
+  .banner p{margin-top:16px;color:var(--muted);font-size:16px;max-width:560px}
+  .compare{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .compare div{background:rgba(255,255,255,.02);padding:16px 20px;font-size:14px;display:flex;justify-content:space-between;gap:16px}
+  .compare span{color:var(--faint)}
+  .compare strong{font-weight:600;text-align:right}
+  .compare .win strong{color:var(--accent)}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent);
+    border:1px solid rgba(198,241,53,.35);
+    background:rgba(198,241,53,.06);
+    border-radius:999px;padding:6px 14px;
+  }
+  .badge::before{
+    content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 0 rgba(198,241,53,.5);
+    animation:pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(198,241,53,.45)}
+    70%{box-shadow:0 0 0 8px rgba(198,241,53,0)}
+    100%{box-shadow:0 0 0 0 rgba(198,241,53,0)}
+  }
+
+  h1{
+    margin-top:28px;
+    font-size:clamp(48px,6.2vw,84px);
+    font-weight:700;letter-spacing:-.035em;line-height:1.02;
+  }
+  h1 .x{color:var(--accent)}
+  .sub{
+    margin-top:22px;max-width:520px;
+    font-size:clamp(16px,1.6vw,18px);color:var(--muted);
+  }
+  .sub strong{color:var(--text);font-weight:600}
+
+  .waitlist{margin-top:40px;max-width:520px}
+  .waitlist label{
+    display:block;font-size:13px;font-weight:600;color:var(--text);
+    margin-bottom:10px;
+  }
+  .row{display:flex;gap:10px}
+  input[type="email"]{
+    flex:1;min-width:0;
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--line-strong);
+    border-radius:var(--radius);
+    color:var(--text);font:inherit;font-size:16px;
+    padding:13px 16px;outline:none;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  input[type="email"]::placeholder{color:var(--faint)}
+  input[type="email"]:focus{border-color:var(--accent);background:rgba(255,255,255,.05)}
+  input[type="email"][aria-invalid="true"]{border-color:var(--error)}
+  button{
+    background:var(--accent);color:var(--accent-ink);
+    border:0;border-radius:var(--radius);
+    font:inherit;font-size:15px;font-weight:600;
+    padding:13px 22px;cursor:pointer;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .08s ease,filter .15s ease;
+  }
+  button:hover{filter:brightness(1.06)}
+  button:active{transform:scale(.98)}
+  button:focus-visible,input[type="email"]:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px;
+  }
+  button[disabled]{opacity:.65;cursor:wait}
+  .msg{margin-top:14px;font-size:14px;min-height:22px}
+  .msg.ok{color:var(--accent)}
+  .msg.err{color:var(--error)}
+  .note{margin-top:2px;font-size:13px;color:var(--faint)}
+
+  .features{
+    margin-top:52px;padding-top:32px;
+    border-top:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+    max-width:640px;
+  }
+  .feature svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .feature h2{margin-top:12px;font-size:14px;font-weight:600}
+  .feature p{margin-top:5px;font-size:13px;color:var(--muted);line-height:1.5}
+
+  /* product visual: chat window */
+  .visual{position:relative}
+  .visual::before{
+    content:"";position:absolute;inset:-8% -6%;
+    background:radial-gradient(closest-side,rgba(198,241,53,.13),transparent 72%);
+    filter:blur(10px);z-index:0;
+  }
+  .chat{
+    position:relative;z-index:1;
+    background:linear-gradient(180deg,#121316,#0d0e10);
+    border:1px solid var(--line-strong);
+    border-radius:18px;
+    box-shadow:0 32px 80px rgba(0,0,0,.55),0 4px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);
+    overflow:hidden;
+  }
+  .chat-head{
+    display:flex;align-items:center;gap:12px;
+    padding:16px 20px;
+    border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.02);
+  }
+  .avatar{
+    width:34px;height:34px;border-radius:10px;background:var(--accent);
+    display:grid;place-items:center;color:var(--accent-ink);
+    font-weight:800;font-size:15px;flex:none;
+  }
+  .chat-head .who{line-height:1.25}
+  .chat-head .name{font-size:14px;font-weight:600}
+  .chat-head .status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .chat-head .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .chat-head .dots{margin-left:auto;display:flex;gap:6px}
+  .chat-head .dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.16)}
+
+  .chat-body{padding:24px 20px 8px;display:flex;flex-direction:column;gap:18px}
+  .turn{display:flex;flex-direction:column;gap:6px;max-width:86%}
+  .turn .label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .bubble{
+    font-size:14.5px;line-height:1.55;
+    padding:12px 16px;border-radius:16px;
+  }
+  .turn.user{align-self:flex-end;align-items:flex-end}
+  .turn.user .bubble{
+    background:var(--accent);color:var(--accent-ink);
+    border-bottom-right-radius:6px;font-weight:500;
+  }
+  .turn.ai{align-self:flex-start}
+  .turn.ai .bubble{
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-bottom-left-radius:6px;color:#e8e9ea;
+  }
+  .bubble strong{font-weight:600}
+  .bubble .plan{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+  .bubble .plan span{display:flex;gap:9px;align-items:baseline}
+  .bubble .plan b{
+    flex:none;width:18px;height:18px;border-radius:6px;
+    background:rgba(198,241,53,.14);color:var(--accent);
+    font-size:11px;font-weight:700;
+    display:inline-grid;place-items:center;transform:translateY(3px);
+  }
+  .typing{
+    align-self:flex-start;display:flex;gap:5px;align-items:center;
+    background:var(--panel-2);border:1px solid var(--line);
+    border-radius:16px;border-bottom-left-radius:6px;
+    padding:14px 16px;
+  }
+  .typing span{
+    width:6px;height:6px;border-radius:50%;background:var(--muted);
+    animation:blink 1.4s ease-in-out infinite;
+  }
+  .typing span:nth-child(2){animation-delay:.18s}
+  .typing span:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+
+  .chat-input{
+    margin:18px 16px 16px;
+    display:flex;align-items:center;gap:12px;
+    border:1px solid var(--line-strong);
+    background:rgba(255,255,255,.03);
+    border-radius:14px;padding:8px 8px 8px 18px;
+  }
+  .chat-input .placeholder{flex:1;font-size:14px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .send{
+    width:36px;height:36px;border-radius:10px;background:var(--accent);
+    display:grid;place-items:center;flex:none;
+  }
+  .send svg{width:16px;height:16px;stroke:var(--accent-ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .chat-caption{
+    position:relative;z-index:1;
+    margin-top:18px;text-align:center;
+    font-size:12.5px;color:var(--faint);
+  }
+
+  footer{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:22px clamp(20px,5vw,56px);
+    border-top:1px solid var(--line);
+    font-size:13px;color:var(--muted);
+  }
+  footer .by{color:var(--text);font-weight:600}
+
+  .hero{position:relative}
+  .hero::after{content:"X";position:absolute;right:-2%;top:-6%;font-size:clamp(280px,34vw,520px);font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(191,232,58,.10);pointer-events:none;z-index:0}
+  .hero>*{position:relative;z-index:1}
+  h1{letter-spacing:-.045em}
+  .cap{position:relative;padding:32px 26px 30px}
+  .cap .num{position:absolute;top:22px;right:24px;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--faint)}
+  .cap:hover .num{color:var(--accent)}
+  .section-head h2{letter-spacing:-.04em}
+  .banner{box-shadow:0 24px 64px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+  @media (max-width:1024px){.cap-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr;gap:56px;padding-top:44px}
+    .visual{max-width:560px;width:100%}
+    .banner{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){.cap-grid{grid-template-columns:repeat(2,1fr)}.section{padding-top:52px;padding-bottom:52px}}
+  @media (max-width:640px){
+    .header-note{display:none}
+    .row{flex-direction:column}
+    button{width:100%;justify-content:center;padding:15px 22px}
+    .features{grid-template-columns:1fr;gap:22px;margin-top:44px}
+    .cap-grid{grid-template-columns:1fr}
+    .compare div{flex-direction:column;gap:2px}
+    .compare strong{text-align:left}
+    .turn{max-width:92%}
+    h1{font-size:clamp(44px,13vw,60px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true"></div>
+
+<header>
+  <div class="logo"><span class="logo-mark" aria-hidden="true">X</span><span>VANSH <span class="x">X</span></span></div>
+  <p class="header-note">By <strong>Vansh Kesar</strong></p>
+</header>
+
+<main>
+<div class="hero">
+  <section class="copy" aria-labelledby="headline">
+    <span class="badge">Coming soon</span>
+    <h1 id="headline">Meet<br>VANSH <span class="x">X</span></h1>
+    <p class="sub">An AI assistant that <strong>talks like a friend, in your language</strong>. Ask about studies, work, or everyday questions and get clear, direct answers, without the formal tone.</p>
+
+    <form class="waitlist" id="waitlist" novalidate>
+      <label for="email">Be the first to know when it launches</label>
+      <div class="row">
+        <input type="email" id="email" name="email" placeholder="you@example.com"
+               autocomplete="email" inputmode="email" aria-describedby="msg note">
+        <button type="submit" id="notify">Notify me
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="note" id="note">For now, your email is saved only in this browser and is not sent to a server.</p>
+    </form>
+
+    <div class="features">
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5 8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+        <h2>Speaks your language</h2>
+        <p>Natural conversation in the mix of Hindi and English you actually use.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+        <h2>Built for everyday work</h2>
+        <p>Studies, resumes, writing, and quick answers, handled in seconds.</p>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        <h2>For everyone</h2>
+        <p>Students, creators, and anyone who wants a straight answer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="visual" aria-label="Preview of the VANSH X chat">
+    <div class="chat" role="img" aria-label="A preview conversation with VANSH X, where it helps plan exam revision in three steps.">
+      <div class="chat-head">
+        <span class="avatar" aria-hidden="true">X</span>
+        <div class="who">
+          <p class="name">VANSH X</p>
+          <p class="status">In development</p>
+        </div>
+        <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="chat-body" aria-hidden="true">
+        <div class="turn user">
+          <span class="label">You</span>
+          <p class="bubble">My exams start next week and I have not revised anything. Where do I begin?</p>
+        </div>
+        <div class="turn ai">
+          <span class="label">VANSH X</span>
+          <div class="bubble">
+            <strong>Do not panic. Here is a simple plan for today:</strong>
+            <div class="plan">
+              <span><b>1</b>List every subject and mark the chapters you know least.</span>
+              <span><b>2</b>Revise one weak chapter for 45 minutes, then take a 10 minute break.</span>
+              <span><b>3</b>End the day with 20 practice questions from that chapter.</span>
+            </div>
+          </div>
+        </div>
+        <div class="turn user">
+          <span class="label">You</span>
+          <p class="bubble">That actually feels doable. Can you make my timetable?</p>
+        </div>
+        <div class="typing"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="chat-input" aria-hidden="true">
+        <span class="placeholder">Ask VANSH X anything</span>
+        <span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+      </div>
+    </div>
+    <p class="chat-caption">Product preview. VANSH X is currently in development.</p>
+  </section>
+</div>
+
+<section class="section" aria-labelledby="cap-title">
+  <div class="section-head">
+    <p class="eyebrow">Planned for launch</p>
+    <h2 id="cap-title">What VANSH X will do</h2>
+    <p>Everything you expect from a modern AI assistant, in one place. These capabilities are in development and will arrive with the launch.</p>
+  </div>
+  <div class="cap-grid">
+    <article class="cap"><span class="num">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>Voice conversation</h3><p>Talk instead of typing. Ask out loud and hear the answer back, hands free.</p></article>
+    <article class="cap"><span class="num">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 5-4 3 3 3-2 3 3"/></svg><h3>Image understanding</h3><p>Send a photo of a question, a screenshot, or your notes and ask about it.</p></article>
+    <article class="cap"><span class="num">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13h5M10 17h5"/></svg><h3>Files and PDFs</h3><p>Upload documents, assignments, and PDFs. Get summaries and answers from them.</p></article>
+    <article class="cap"><span class="num">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><h3>Long memory</h3><p>VANSH X will remember your chats, your subjects, and how you like answers.</p></article>
+    <article class="cap"><span class="num">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><h3>Web search with sources</h3><p>Current information from the web, with the sources shown so you can verify.</p></article>
+    <article class="cap"><span class="num">06</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg><h3>Code and debugging</h3><p>Write code, fix errors, and understand concepts step by step, in simple words.</p></article>
+    <article class="cap"><span class="num">07</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg><h3>Study and exam prep</h3><p>Revision plans, timetables, practice questions, and last-minute summaries.</p></article>
+    <article class="cap"><span class="num">08</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/></svg><h3>Resume and career</h3><p>Resumes, LinkedIn profiles, cover letters, and interview preparation.</p></article>
+    <article class="cap"><span class="num">09</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M6 16 17.5 4.5a2.1 2.1 0 0 1 3 3L9 19l-4 1 1-4z"/></svg><h3>Writing and content</h3><p>Captions, reel scripts, emails, and essays that sound like you wrote them.</p></article>
+    <article class="cap"><span class="num">10</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/></svg><h3>Data and spreadsheets</h3><p>Make sense of tables and numbers, clean lists, and build simple sheets.</p></article>
+    <article class="cap"><span class="num">11</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8.5 4v2c0 4-2.5 7.5-5.5 9M6 9c1.5 3 4 5.5 7 7M13 20l4.5-9L22 20M14.8 16.5h5.4"/></svg><h3>Translation</h3><p>Hindi, Hinglish, and English, translated the way people actually speak.</p></article>
+    <article class="cap"><span class="num">12</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg><h3>Image creation</h3><p>Describe what you want and create images for posts, projects, and ideas.</p></article>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="diff-title">
+  <div class="banner">
+    <div>
+      <p class="eyebrow">Why VANSH X</p>
+      <h2 id="diff-title">Built for how <span class="x">India actually talks</span></h2>
+      <p>Other assistants answer in formal English and expect you to adjust. VANSH X is Hinglish-first: ask the way you speak with your friends, and get a clear answer back in the same language, without the textbook tone.</p>
+    </div>
+    <div class="compare" aria-label="How VANSH X differs">
+      <div><span>Other assistants</span><strong>Formal English replies</strong></div>
+      <div class="win"><span>VANSH X</span><strong>Hinglish, like a friend</strong></div>
+      <div><span>Other assistants</span><strong>Built for everyone, tuned for no one</strong></div>
+      <div class="win"><span>VANSH X</span><strong>Built for students and creators here</strong></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="by">By Vansh Kesar</span>
+  <span>VANSH X &middot; Coming soon</span>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('waitlist');
+  var input = document.getElementById('email');
+  var button = document.getElementById('notify');
+  var msg = document.getElementById('msg');
+  var KEY = 'vanshx_waitlist';
+  var buttonLabel = button.innerHTML;
+
+  function readList() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function show(text, kind) {
+    msg.textContent = text;
+    msg.className = 'msg ' + kind;
+  }
+
+  // If this browser already joined, say so honestly.
+  var existing = readList();
+  if (existing.length) {
+    show('You are already on the list (' + existing[existing.length - 1] + '). We will let you know at launch.', 'ok');
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var email = input.value.trim().toLowerCase();
+    var valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+    if (!valid) {
+      input.setAttribute('aria-invalid', 'true');
+      show('Please enter a valid email address.', 'err');
+      input.focus();
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+
+    button.disabled = true;
+    button.textContent = 'Saving...';
+
+    // Frontend only for now: keep the list in this browser.
+    setTimeout(function () {
+      var list = readList();
+      if (list.indexOf(email) === -1) {
+        list.push(email);
+        try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+        show('You are on the list. ' + email + ' will be the first to hear about the launch.', 'ok');
+      } else {
+        show('This email is already on the list. We will let you know at launch.', 'ok');
+      }
+      button.disabled = false;
+      button.innerHTML = buttonLabel;
+      input.value = '';
+    }, 450);
+  });
+
+  input.addEventListener('input', function () {
+    input.removeAttribute('aria-invalid');
+    if (msg.className.indexOf('err') !== -1) show('', '');
+  });
+})();
+</script>
+</body>
+</html>
