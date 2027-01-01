@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ApplyTrack — Job Application Tracker</title>
+<meta name="description" content="Track job applications from applied to offer, with pipeline stages, follow-ups and response-rate stats."/>
+<meta name="theme-color" content="#111111"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f4f5f7; --surface:#ffffff; --surface-subtle:#f8f9fa; --column:#eceef1;
+  --border:#e3e5e8; --border-strong:#d3d7dc;
+  --text:#17191c; --text-secondary:#3c424a; --muted:#6b7280; --faint:#9aa1ab;
+  --ink:#111111; --ink-hover:#2a2d31;
+  --danger:#b42318; --amber:#b54708; --green:#027a48;
+  --dot-applied:#2e7cd6; --dot-test:#e8930c; --dot-interview:#7c5cd6; --dot-offer:#12a150; --dot-rejected:#98a2b3;
+  --shadow-card:0 1px 2px rgba(16,24,40,.06);
+  --shadow-md:0 4px 12px -2px rgba(16,24,40,.10);
+  --shadow-lg:0 20px 40px -12px rgba(16,24,40,.22);
+  --radius:8px; --scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#101214; --surface:#1a1d20; --surface-subtle:#202428; --column:#15181b;
+  --border:#2b3036; --border-strong:#3a4048;
+  --text:#f2f4f7; --text-secondary:#d0d5dd; --muted:#a6b0c3; --faint:#7d8aa5;
+  --ink:#f2f4f7; --ink-hover:#ffffff;
+  --danger:#f97066; --amber:#fdb022; --green:#32d583; --scheme:dark;
+  --shadow-card:0 1px 2px rgba(0,0,0,.35);
+  --shadow-md:0 4px 12px -2px rgba(0,0,0,.45);
+  --shadow-lg:0 20px 40px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--text);font-size:13px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--text);text-decoration:underline;text-underline-offset:2px;font-weight:500}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--dot-applied);outline-offset:2px}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;
+  background:var(--surface);border-bottom:1px solid var(--border);padding:10px 20px}
+.brand{display:flex;align-items:center;gap:9px;flex:none}
+.mark{width:28px;height:28px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+html[data-theme="dark"] .mark{color:#111}
+.mark svg{width:15px;height:15px}
+.brand-name{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.topbar .search-wrap{flex:1;max-width:420px;margin:0 auto;position:relative}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--faint);pointer-events:none}
+.search-wrap input{padding-left:32px;background:var(--surface-subtle)}
+.top-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.userbox{display:flex;align-items:center;gap:8px}
+.avatar{width:28px;height:28px;flex:none;border-radius:50%;background:var(--column);color:var(--text-secondary);
+  display:grid;place-items:center;font-size:12px;font-weight:700;border:1px solid var(--border)}
+#who{font-size:13px;font-weight:600;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.switch-btn{background:none;border:0;color:var(--muted);font-size:12px;font-weight:500;padding:4px}
+.switch-btn:hover{color:var(--text);text-decoration:underline}
+
+/* ---------- Page head / toolbar ---------- */
+.main{padding:22px 20px 70px;max-width:1560px;margin:0 auto}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.stats-line{color:var(--muted);font-size:13px;margin-top:3px}
+.stats-line b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 14px}
+.view-toggle{display:flex;background:var(--column);border:1px solid var(--border);border-radius:8px;padding:2px}
+.view-toggle button{background:none;border:0;color:var(--muted);padding:5px 14px;font-size:13px;font-weight:600;border-radius:6px}
+.view-toggle button.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow-card)}
+.toolbar select{width:auto;height:34px;padding:5px 30px 5px 10px;font-size:13px}
+.toolbar .spacer{flex:1}
+.stage-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:4px 11px;font-size:12px;font-weight:500;color:var(--text-secondary)}
+.chip b{font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--border-strong)}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.active b{color:inherit;opacity:.75}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.dot.Applied{background:var(--dot-applied)} .dot.Test{background:var(--dot-test)}
+.dot.Interview{background:var(--dot-interview)} .dot.Offer{background:var(--dot-offer)}
+.dot.Rejected{background:var(--dot-rejected)}
+
+/* ---------- Controls ---------- */
+label{display:block;font-size:13px;font-weight:600;color:var(--text-secondary);margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:13px;color:var(--text);background:var(--surface);
+  border:1px solid var(--border-strong);border-radius:8px;padding:8px 11px}
+input,select{height:38px}
+input[type="date"]{color-scheme:var(--scheme)}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+textarea{resize:vertical;min-height:72px;line-height:1.55}
+select{appearance:none;-webkit-appearance:none;padding-right:32px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--dot-applied);box-shadow:0 0 0 3px rgba(46,124,214,.16)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn,.ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;
+  padding:8px 15px;font-size:13px;font-weight:600;min-height:36px}
+.btn{background:var(--ink);border:1px solid var(--ink);color:var(--bg)}
+html[data-theme="dark"] .btn{color:#111}
+.btn:hover{background:var(--ink-hover)}
+.btn:active,.ghost:active{transform:translateY(1px)}
+.ghost{background:var(--surface);border:1px solid var(--border-strong);color:var(--text-secondary)}
+.ghost:hover{background:var(--surface-subtle);color:var(--text)}
+.small{padding:5px 11px;font-size:12px;min-height:30px;border-radius:7px}
+.btn-block{width:100%}
+.danger:hover{color:var(--danger)!important;border-color:var(--danger)!important}
+
+/* ---------- Board ---------- */
+.board{display:grid;grid-template-columns:repeat(5,minmax(248px,1fr));gap:12px;overflow-x:auto;
+  padding-bottom:14px;align-items:start;scrollbar-width:thin}
+.column{background:var(--column);border:1px solid var(--border);border-radius:10px;padding:10px;min-height:200px}
+.column.drag-over{outline:2px dashed var(--dot-applied);outline-offset:-5px}
+.column-head{display:flex;align-items:center;gap:7px;padding:2px 4px 10px}
+.column-head h2{font-size:13px;font-weight:600}
+.column-head .count{font-size:11px;font-weight:600;color:var(--muted);background:var(--surface);
+  border:1px solid var(--border);border-radius:999px;padding:0 7px;line-height:18px;font-variant-numeric:tabular-nums}
+.column-head .add-here{margin-left:auto;background:none;border:0;color:var(--muted);font-size:16px;
+  line-height:1;padding:2px 6px;border-radius:6px}
+.column-head .add-here:hover{background:var(--surface);color:var(--text)}
+.board-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px;margin-bottom:9px;cursor:grab;box-shadow:var(--shadow-card)}
+.board-card:hover{border-color:var(--border-strong);box-shadow:var(--shadow-md)}
+.board-card:active{cursor:grabbing}
+.board-card.dragging{opacity:.45}
+.card-top{display:flex;gap:9px;align-items:flex-start}
+.initial{width:30px;height:30px;flex:none;border-radius:7px;background:var(--surface-subtle);
+  border:1px solid var(--border);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--text-secondary)}
+.company{font-size:13.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.role{color:var(--muted);font-size:12.5px;line-height:1.4}
+.meta{color:var(--muted);font-size:12px;margin-top:9px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.board-card .meta{flex-wrap:nowrap}
+.board-card .meta span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .dot{width:6px;height:6px}
+.follow{color:var(--muted);font-size:12px;margin-top:7px;padding-top:8px;border-top:1px solid var(--border);
+  display:flex;align-items:center;gap:6px}
+.follow svg{width:13px;height:13px;flex:none;color:var(--faint)}
+.overdue{color:var(--danger);font-weight:600}
+.due{color:var(--amber);font-weight:600}
+.card-actions{display:none;gap:6px;margin-top:10px}
+.board-card:hover .card-actions,.board-card:focus-within .card-actions{display:flex}
+.card-actions button{flex:1;background:var(--surface-subtle);border:1px solid var(--border);border-radius:6px;
+  padding:4px 6px;font-size:11.5px;font-weight:600;color:var(--text-secondary)}
+.card-actions button:hover{background:var(--column);color:var(--text)}
+.column-empty{color:var(--faint);font-size:12px;text-align:center;padding:22px 6px;
+  border:1px dashed var(--border-strong);border-radius:8px}
+
+/* ---------- List view ---------- */
+.app{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow-card);padding:16px 18px;margin-bottom:10px;max-width:860px}
+.app:hover{border-color:var(--border-strong)}
+.app-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.app .company{background:none;border:0;color:var(--text);padding:0;text-align:left;font-size:15px}
+.badge{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12px;font-weight:600;
+  padding:2px 10px;border-radius:999px;white-space:nowrap;background:var(--surface-subtle);
+  border:1px solid var(--border);color:var(--text-secondary)}
+.badge .dot{width:6px;height:6px}
+.app .meta{font-size:12.5px;gap:6px 16px}
+.notes{color:var(--text-secondary);font-size:13px;line-height:1.6;white-space:pre-wrap;
+  background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;padding:10px 13px;margin-top:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.actions .push{margin-left:auto}
+
+/* ---------- Due / empty ---------- */
+.due-box{border:1px solid var(--border);border-left:3px solid var(--amber);background:var(--surface);
+  border-radius:var(--radius);padding:13px 16px;margin-bottom:14px;max-width:860px}
+.due-box h2{font-size:13px;font-weight:700;margin-bottom:6px}
+.due-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;flex-wrap:wrap}
+.due-row+.due-row{border-top:1px solid var(--border)}
+.empty{text-align:center;color:var(--muted);font-size:13px;line-height:1.65;background:var(--surface);
+  border:1px dashed var(--border-strong);border-radius:var(--radius);padding:48px 24px;max-width:860px}
+.empty b{display:block;font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.empty-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+/* ---------- Overlays ---------- */
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(16,18,20,.5)}
+.modal .card{width:min(400px,100%);background:var(--surface);border:1px solid var(--border);
+  padding:32px 30px 28px;box-shadow:var(--shadow-lg);border-radius:12px}
+.modal .mark{width:40px;height:40px;border-radius:10px;margin-bottom:16px}
+.modal .mark svg{width:20px;height:20px}
+.modal h2{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.modal p{color:var(--muted);font-size:13px;line-height:1.6;margin-top:7px}
+.modal label{margin-top:18px}
+.modal .btn{margin-top:16px;padding:10px 16px}
+.modal-foot{font-size:12px;color:var(--faint);text-align:center;margin-top:16px}
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(16,18,20,.45)}
+.panel{position:absolute;top:0;right:0;height:100%;width:min(440px,100%);background:var(--surface);
+  box-shadow:var(--shadow-lg);overflow-y:auto;padding:22px;animation:slide .16s ease}
+@keyframes slide{from{transform:translateX(20px);opacity:.6}to{transform:none;opacity:1}}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.panel h2{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.panel .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.close-btn{background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;
+  width:34px;height:34px;flex:none;font-size:14px;color:var(--text-secondary)}
+.form-actions{margin-top:20px;display:flex;gap:8px}
+.form-actions .btn{flex:1}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:18px 0}
+.detail-grid dt{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.detail-grid dd{font-size:13px;color:var(--text-secondary);margin-top:2px;word-break:break-word}
+.timeline{list-style:none;margin:10px 0 4px;border-left:2px solid var(--border);padding-left:16px}
+.timeline li{position:relative;padding:0 0 13px}
+.timeline li::before{content:"";position:absolute;left:-21px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.timeline .when{color:var(--muted);font-size:12px;margin-top:2px}
+.panel h3{font-size:13.5px;font-weight:700;margin-top:20px}
+.panel .actions{margin-top:20px}
+
+/* ---------- Toast / footer ---------- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:#17191c;color:#fff;
+  border-radius:9px;padding:9px 12px 9px 16px;display:flex;align-items:center;gap:14px;
+  box-shadow:var(--shadow-lg);max-width:calc(100vw - 32px);font-size:13px}
+.toast button{background:none;border:0;color:#8ec5ff;font-weight:700;padding:4px 6px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--faint);
+  font-size:12px;border-top:1px solid var(--border);margin-top:26px;padding-top:16px}
+footer .built{color:var(--muted);font-weight:600}
+
+@media(max-width:900px){
+  .topbar{flex-wrap:wrap;padding:10px 14px;gap:10px}
+  .topbar .search-wrap{order:3;flex-basis:100%;max-width:none}
+  #who{display:none}
+  .main{padding:18px 14px 60px}
+  .board{grid-template-columns:repeat(5,262px);margin:0 -14px;padding:0 14px 14px}
+  .toolbar select{flex:1;min-width:130px}
+}
+@media(max-width:560px){
+  .row{grid-template-columns:1fr}
+  .actions .push{margin-left:0}
+  .modal .card{padding:26px 20px 22px}
+  .panel{padding:18px 16px}
+  footer{flex-direction:column;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- Workspace picker: this is NOT authentication. The name only picks which
+     localStorage key holds the data. No password, nothing leaves the browser. -->
+<div class="modal" id="loginModal">
+  <div class="card">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+    </div>
+    <h2>Welcome to ApplyTrack</h2>
+    <p>Choose a workspace name to continue. This is not a login — there is no password, and your applications are stored only in this browser.</p>
+    <label for="loginName">Workspace name</label>
+    <input id="loginName" placeholder="e.g. Vansh Kesar" autocomplete="name"/>
+    <button class="btn btn-block" onclick="saveWorkspace()">Continue</button>
+    <div class="modal-foot">Built by Vansh Kesar</div>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+    </div>
+    <span class="brand-name">ApplyTrack</span>
+  </div>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <label class="sr-only" for="search">Search company or role</label>
+    <input id="search" placeholder="Search company or role"/>
+  </div>
+  <div class="top-actions">
+    <button class="ghost small" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode">Dark mode</button>
+    <button class="btn" onclick="openForm()">+ Add job</button>
+    <div class="userbox">
+      <div class="avatar" id="avatar">?</div>
+      <span id="who">Guest</span>
+      <button class="switch-btn" onclick="switchWorkspace()">Switch</button>
+    </div>
+  </div>
+</header>
+
+<div class="main">
+  <div class="page-head">
+    <div>
+      <h1>Job applications</h1>
+      <p class="stats-line" id="stats"></p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="view-toggle" role="group" aria-label="View mode">
+      <button id="viewBoard" onclick="setView('board')">Board</button>
+      <button id="viewList" onclick="setView('list')">List</button>
+    </div>
+    <label class="sr-only" for="filterStatus">Filter by status</label>
+    <select id="filterStatus"><option value="">All statuses</option></select>
+    <label class="sr-only" for="filterSource">Filter by source</label>
+    <select id="filterSource"><option value="">All sources</option></select>
+    <label class="sr-only" for="sort">Sort applications</label>
+    <select id="sort"><option value="date-desc">Date: newest first</option><option value="date-asc">Date: oldest first</option><option value="followUp-asc">Follow-up: soonest first</option><option value="company-asc">Company A–Z</option></select>
+    <div class="spacer"></div>
+    <button class="ghost small" onclick="loadDemo()">Load demo data</button>
+    <button class="ghost small" onclick="exportCSV()">Export CSV</button>
+    <button class="ghost small" onclick="exportJSON()">Export JSON</button>
+    <button class="ghost small" onclick="document.getElementById('importFile').click()">Import JSON</button>
+    <label class="sr-only" for="importFile">Import applications from a JSON file</label>
+    <input type="file" id="importFile" accept=".json,application/json" class="hidden"/>
+  </div>
+
+  <nav class="stage-chips" id="pipeline" aria-label="Filter by status"></nav>
+
+  <div id="dueSection"></div>
+  <main id="list"></main>
+
+  <footer>
+    <span class="built">Built by Vansh Kesar</span>
+    <span>ApplyTrack · Data saved locally in your browser (localStorage)</span>
+  </footer>
+</div>
+
+<!-- Add / edit form as a slide-over, so the board is never pushed down. -->
+<div class="overlay hidden" id="formOverlay">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <div class="panel-head">
+      <div><h2 id="formTitle">Add application</h2><p class="sub">Record an application in your pipeline.</p></div>
+      <button class="close-btn" onclick="closeForm()" aria-label="Close form">✕</button>
+    </div>
+    <form id="form">
+      <label for="company">Company *</label>
+      <input id="company" required placeholder="e.g. Zoho"/>
+      <label for="role">Role *</label>
+      <input id="role" required placeholder="e.g. SDE Intern"/>
+      <label for="link">Job link</label>
+      <input id="link" type="url" placeholder="https://…"/>
+      <div class="row">
+        <div><label for="date">Date applied</label><input id="date" type="date"/></div>
+        <div><label for="followUp">Next follow-up</label><input id="followUp" type="date"/></div>
+      </div>
+      <div class="row">
+        <div><label for="source">Source</label>
+          <select id="source"><option>LinkedIn</option><option>Company Website</option><option>Referral</option><option>Internshala</option><option>Naukri</option><option>Wellfound</option><option>College / Campus</option><option>Other</option></select></div>
+        <div><label for="status">Status</label><select id="status"></select></div>
+      </div>
+      <div class="row">
+        <div><label for="recruiterName">Recruiter name</label><input id="recruiterName" placeholder="Optional"/></div>
+        <div><label for="recruiterEmail">Recruiter email</label><input id="recruiterEmail" type="email" placeholder="Optional"/></div>
+      </div>
+      <label for="notes">Notes</label>
+      <textarea id="notes" rows="3" placeholder="OA topics, referral by, interview prep…"></textarea>
+      <div class="form-actions">
+        <button type="button" class="ghost" onclick="closeForm()">Cancel</button>
+        <button class="btn" id="submitBtn">Add application</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Detail drawer -->
+<div class="overlay hidden" id="drawerOverlay">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="panel-head">
+      <div><h2 id="drawerTitle"></h2><p class="sub" id="drawerSub"></p></div>
+      <button class="close-btn" onclick="closeDrawer()" aria-label="Close details">✕</button>
+    </div>
+    <div id="drawerBody"></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+/* ApplyTrack — single-file frontend. Data lives in localStorage only (no backend). */
+
+/* Status pipeline as a fixed enum — order matters: index = stage progress.
+   Offer/Rejected are terminal states, outside linear advancement.
+   NOTE: "Test" is intentionally not renamed — saved data uses these strings. */
+const STATUSES = ["Applied","Test","Interview","Offer","Rejected"];
+const NEXT = {Applied:"Test", Test:"Interview", Interview:"Offer"};
+const TERMINAL = ["Offer","Rejected"];
+const SOURCES = ["LinkedIn","Company Website","Referral","Internshala","Naukri","Wellfound","College / Campus","Other"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayISO = () => new Date().toISOString().slice(0,10);
+const fmtDate = iso => {
+  if(!iso) return "";
+  const d = new Date(iso + "T00:00:00");
+  return isNaN(d) ? iso : d.toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"});
+};
+
+let user = localStorage.getItem("applytrack_user") || "";
+let apps = [];
+let editingId = null;
+let drawerId = null;
+// Saved choice wins; first visit opens on the board.
+let view = localStorage.getItem("applytrack_view") === "list" ? "list" : "board";
+
+/* ---------- storage (keys unchanged from earlier versions) ---------- */
+const key = () => "applytrack_apps_" + user.toLowerCase().replace(/\s+/g,"_");
+function save(){ localStorage.setItem(key(), JSON.stringify(apps)); }
+function load(){ try{ apps = JSON.parse(localStorage.getItem(key())) || []; }catch{ apps = []; } if(!Array.isArray(apps)) apps = []; }
+const findApp = id => apps.find(a => String(a.id) === String(id));
+
+/* ---------- theme ---------- */
+function applyTheme(theme){
+  document.documentElement.dataset.theme = theme;
+  $("themeToggle").textContent = theme === "dark" ? "Light mode" : "Dark mode";
+}
+function toggleTheme(){
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("applytrack_theme", next);
+  applyTheme(next);
+}
+// First visit: respect the OS preference; after that, the saved choice wins.
+applyTheme(localStorage.getItem("applytrack_theme") ||
+  (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+
+/* ---------- workspace (name only, not authentication) ---------- */
+function saveWorkspace(){
+  const name = $("loginName").value.trim();
+  if(!name) return alert("Please enter a workspace name.");
+  user = name; localStorage.setItem("applytrack_user", user);
+  $("loginModal").classList.add("hidden"); init();
+}
+function switchWorkspace(){
+  localStorage.removeItem("applytrack_user"); user = "";
+  $("loginName").value = ""; $("loginModal").classList.remove("hidden");
+  $("loginName").focus();
+}
+$("loginName").addEventListener("keydown", e => { if(e.key === "Enter") saveWorkspace(); });
+
+function init(){
+  $("who").textContent = user; $("avatar").textContent = user[0].toUpperCase();
+  load(); render();
+}
+
+function fillSelects(){
+  $("status").innerHTML = STATUSES.map(s => `<option>${s}</option>`).join("");
+  $("filterStatus").innerHTML = `<option value="">All statuses</option>` + STATUSES.map(s => `<option>${s}</option>`).join("");
+  $("filterSource").innerHTML = `<option value="">All sources</option>` + SOURCES.map(s => `<option>${s}</option>`).join("");
+}
+
+/* ---------- status history ---------- */
+// Every status change appends {status, at}. Older applications saved before
+// this feature have no statusHistory — we never invent entries for them.
+function recordStatus(app, status){
+  if(!Array.isArray(app.statusHistory)) app.statusHistory = [];
+  app.statusHistory.push({ status, at:new Date().toISOString() });
+}
+function setStatus(id, status){
+  const a = findApp(id); if(!a || a.status === status) return;
+  a.status = status; recordStatus(a, status);
+  save(); render();
+  if(drawerId !== null && String(drawerId) === String(id)) openDrawer(id);
+}
+
+/* ---------- add / edit form (slide-over) ---------- */
+function openForm(status){
+  editingId = null; $("form").reset();
+  $("date").value = todayISO();
+  if(status && STATUSES.includes(status)) $("status").value = status;
+  $("formTitle").textContent = "Add application";
+  $("submitBtn").textContent = "Add application";
+  $("formOverlay").classList.remove("hidden");
+  $("company").focus();
+}
+function closeForm(){ $("formOverlay").classList.add("hidden"); editingId = null; }
+function editApp(id){
+  const a = findApp(id); if(!a) return;
+  editingId = a.id;
+  ["company","role","link","date","followUp","source","status","notes","recruiterName","recruiterEmail"]
+    .forEach(f => $(f).value = a[f] || "");
+  $("formTitle").textContent = "Edit application";
+  $("submitBtn").textContent = "Save changes";
+  closeDrawer();
+  $("formOverlay").classList.remove("hidden");
+  $("company").focus();
+}
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const data = { company:$("company").value.trim(), role:$("role").value.trim(), link:$("link").value.trim(),
+    date:$("date").value || todayISO(), followUp:$("followUp").value,
+    source:$("source").value, status:$("status").value, notes:$("notes").value.trim(),
+    recruiterName:$("recruiterName").value.trim(), recruiterEmail:$("recruiterEmail").value.trim() };
+  if(editingId !== null){
+    const a = findApp(editingId);
+    if(a){
+      const statusChanged = a.status !== data.status;
+      Object.assign(a, data);
+      if(statusChanged) recordStatus(a, data.status);
+    }
+    toast("Application updated.");
+  }else{
+    const app = { id:Date.now(), ...data, statusHistory:[{ status:data.status, at:new Date().toISOString() }] };
+    apps.unshift(app);
+    toast("Application added.");
+  }
+  save(); closeForm(); render();
+});
+
+/* ---------- delete with undo ---------- */
+let undoTimer = null;
+function deleteApp(id){
+  const index = apps.findIndex(a => String(a.id) === String(id));
+  if(index < 0 || !confirm("Delete this application?")) return;
+  const [removed] = apps.splice(index, 1);   // keep the exact object + position
+  save(); closeDrawer(); render();
+  toast(`Deleted ${removed.company}.`, "Undo", () => {
+    apps.splice(Math.min(index, apps.length), 0, removed);
+    save(); render();
+  }, 6000);
+}
+
+/* ---------- follow-ups ---------- */
+function daysUntil(dateStr){
+  const today = new Date(); today.setHours(0,0,0,0);
+  return Math.round((new Date(dateStr + "T00:00:00") - today) / 86400000);
+}
+function followUpLabel(a){
+  if(!a.followUp || TERMINAL.includes(a.status)) return "";
+  const diff = daysUntil(a.followUp);
+  if(diff < 0)  return `<span class="overdue">Follow-up overdue by ${-diff}d · ${fmtDate(a.followUp)}</span>`;
+  if(diff === 0) return `<span class="due">Follow up today</span>`;
+  if(diff <= 3) return `<span class="due">Follow-up in ${diff}d · ${fmtDate(a.followUp)}</span>`;
+  return `<span>Follow-up ${fmtDate(a.followUp)}</span>`;
+}
+function markFollowUpDone(id){
+  const a = findApp(id); if(!a) return;
+  const suggested = new Date(); suggested.setDate(suggested.getDate() + 7);
+  const input = prompt("Follow-up done. Next follow-up date (YYYY-MM-DD), or leave blank to clear:",
+                       suggested.toISOString().slice(0,10));
+  if(input === null) return;                       // cancelled
+  const value = input.trim();
+  if(value && !/^\d{4}-\d{2}-\d{2}$/.test(value)) return alert("Please use YYYY-MM-DD format.");
+  if(value && isNaN(new Date(value + "T00:00:00"))) return alert("That is not a valid date.");
+  a.followUp = value; save(); render();
+  if(drawerId !== null && String(drawerId) === String(id)) openDrawer(id);
+  toast(value ? `Next follow-up set for ${value}.` : "Follow-up cleared.");
+}
+
+/* ---------- dates ---------- */
+function relativeDate(dateStr){
+  if(!dateStr) return "";
+  const diff = -daysUntil(dateStr);                // days ago
+  if(diff === 0) return "applied today";
+  if(diff === 1) return "applied yesterday";
+  if(diff > 1)   return `applied ${diff} days ago`;
+  return `applied ${fmtDate(dateStr)}`;            // future date: show as-is
+}
+
+/* ---------- detail drawer ---------- */
+function openDrawer(id){
+  const a = findApp(id); if(!a) return;
+  drawerId = a.id;
+  $("drawerTitle").textContent = a.company;
+  $("drawerSub").textContent = a.role;
+  const link = /^https?:\/\//i.test(a.link || "")
+    ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">View job posting ↗</a>` : "—";
+  const history = Array.isArray(a.statusHistory) && a.statusHistory.length
+    ? `<ul class="timeline">${a.statusHistory.map(h =>
+        `<li><span class="badge"><span class="dot ${esc(h.status)}"></span>${esc(h.status)}</span>
+         <div class="when">${esc(new Date(h.at).toLocaleString())}</div></li>`).join("")}</ul>`
+    : `<p class="sub">No history recorded yet — status changes from now on will appear here.</p>`;
+  $("drawerBody").innerHTML = `
+    <p style="margin-top:14px"><span class="badge"><span class="dot ${esc(a.status)}"></span>${esc(a.status)}</span></p>
+    <dl class="detail-grid">
+      <div><dt>Date applied</dt><dd>${fmtDate(a.date)} (${relativeDate(a.date)})</dd></div>
+      <div><dt>Source</dt><dd>${esc(a.source || "—")}</dd></div>
+      <div><dt>Next follow-up</dt><dd>${a.followUp ? fmtDate(a.followUp) : "—"} ${followUpLabel(a)}</dd></div>
+      <div><dt>Job link</dt><dd>${link}</dd></div>
+      <div><dt>Recruiter</dt><dd>${esc(a.recruiterName || "—")}</dd></div>
+      <div><dt>Recruiter email</dt><dd>${a.recruiterEmail ? `<a href="mailto:${esc(a.recruiterEmail)}">${esc(a.recruiterEmail)}</a>` : "—"}</dd></div>
+    </dl>
+    ${a.notes ? `<h3>Notes</h3><div class="notes">${esc(a.notes)}</div>` : ""}
+    <h3>Status timeline</h3>${history}
+    <div class="actions">
+      ${NEXT[a.status] ? `<button class="btn small" data-action="next" data-id="${esc(a.id)}">Move to ${NEXT[a.status]} →</button>` : ""}
+      ${!TERMINAL.includes(a.status) ? `<button class="ghost small" data-action="reject" data-id="${esc(a.id)}">Mark rejected</button>` : ""}
+      ${a.followUp && !TERMINAL.includes(a.status) ? `<button class="ghost small" data-action="followup-done" data-id="${esc(a.id)}">Mark follow-up done</button>` : ""}
+      <button class="ghost small" data-action="edit" data-id="${esc(a.id)}">Edit</button>
+      <button class="ghost small danger push" data-action="delete" data-id="${esc(a.id)}">Delete</button>
+    </div>`;
+  $("drawerOverlay").classList.remove("hidden");
+}
+function closeDrawer(){ $("drawerOverlay").classList.add("hidden"); drawerId = null; }
+
+/* ---------- toast ---------- */
+function toast(message, actionLabel, onAction, ms = 3500){
+  const el = $("toast");
+  clearTimeout(undoTimer);
+  el.innerHTML = `<span>${esc(message)}</span>` +
+    (actionLabel ? `<button id="toastAction">${esc(actionLabel)}</button>` : "");
+  el.classList.remove("hidden");
+  if(actionLabel) $("toastAction").onclick = () => { el.classList.add("hidden"); onAction(); };
+  undoTimer = setTimeout(() => el.classList.add("hidden"), ms);
+}
+
+/* ---------- export / import ---------- */
+function download(filename, content, type){
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function exportJSON(){
+  download("applytrack-applications.json", JSON.stringify(apps, null, 2), "application/json");
+  toast(`Exported ${apps.length} application(s) as JSON.`);
+}
+function exportCSV(){
+  const cols = ["company","role","status","source","date","followUp","link","recruiterName","recruiterEmail","notes"];
+  // Quote every field and double any inner quotes — the standard CSV escaping.
+  const cell = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const rows = [cols.join(",")].concat(apps.map(a => cols.map(c => cell(a[c])).join(",")));
+  download("applytrack-applications.csv", rows.join("\n"), "text/csv");
+  toast(`Exported ${apps.length} application(s) as CSV.`);
+}
+// Keep only known fields, with safe defaults, from an imported object.
+function sanitizeImported(raw, index){
+  if(!raw || typeof raw.company !== "string" || typeof raw.role !== "string") return null;
+  return {
+    id: raw.id ?? (Date.now() + index),
+    company: raw.company, role: raw.role, link: raw.link || "",
+    date: raw.date || todayISO(), followUp: raw.followUp || "",
+    source: SOURCES.includes(raw.source) ? raw.source : "Other",
+    status: STATUSES.includes(raw.status) ? raw.status : "Applied",
+    notes: raw.notes || "", recruiterName: raw.recruiterName || "",
+    recruiterEmail: raw.recruiterEmail || "",
+    ...(Array.isArray(raw.statusHistory) ? { statusHistory: raw.statusHistory } : {})
+  };
+}
+$("importFile").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  // Reset the input only after reading, so the same file can be re-imported.
+  reader.onerror = () => { e.target.value = ""; alert("Could not read that file."); };
+  reader.onload = () => {
+    e.target.value = "";
+    let parsed;
+    try{ parsed = JSON.parse(reader.result); }catch{ return alert("That file is not valid JSON."); }
+    if(!Array.isArray(parsed)) return alert("Expected a JSON array of applications.");
+    const imported = parsed.map(sanitizeImported).filter(Boolean);
+    if(!imported.length) return alert("No valid applications found in that file.");
+    const replace = confirm(`Import ${imported.length} application(s)?\n\nOK = replace current list\nCancel = merge with current list`);
+    if(replace){
+      apps = imported;
+    }else{
+      // Merge: if an id already exists, give the imported copy a fresh id.
+      const existing = new Set(apps.map(a => String(a.id)));
+      imported.forEach((a, i) => { if(existing.has(String(a.id))) a.id = Date.now() + i; });
+      apps = imported.concat(apps);
+    }
+    save(); render();
+    toast(`Imported ${imported.length} application(s) (${replace ? "replaced" : "merged"}).`);
+  };
+  reader.readAsText(file);
+});
+
+/* ---------- view toggle ---------- */
+function setView(next){
+  view = next; localStorage.setItem("applytrack_view", view); render();
+}
+
+/* ---------- rendering ---------- */
+function filteredApps(){
+  const q = $("search").value.toLowerCase(), fs = $("filterStatus").value,
+        src = $("filterSource").value, sort = $("sort").value;
+  const list = apps.filter(a =>
+    (!fs || a.status === fs) && (!src || a.source === src) &&
+    (!q || (a.company + " " + a.role).toLowerCase().includes(q)));
+  list.sort((a,b) => {
+    if(sort === "date-asc") return (a.date||"").localeCompare(b.date||"");
+    if(sort === "company-asc") return a.company.localeCompare(b.company);
+    if(sort === "followUp-asc") return (a.followUp||"9999").localeCompare(b.followUp||"9999");
+    return (b.date||"").localeCompare(a.date||"");
+  });
+  return list;
+}
+function clearFilters(){
+  $("search").value = ""; $("filterStatus").value = ""; $("filterSource").value = "";
+  render();
+}
+function toggleFilter(s){ $("filterStatus").value = $("filterStatus").value === s ? "" : s; render(); }
+
+const clockSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+
+function cardHTML(a){
+  const link = /^https?:\/\//i.test(a.link || "")
+    ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">View job posting ↗</a>` : "";
+  return `
+  <article class="app">
+    <div class="app-top">
+      <div><button class="company" data-action="open" data-id="${esc(a.id)}">${esc(a.company)}</button>
+      <div class="role">${esc(a.role)}</div></div>
+      <span class="badge"><span class="dot ${esc(a.status)}"></span>${esc(a.status)}</span>
+    </div>
+    <div class="meta">
+      <span>${relativeDate(a.date)} · ${fmtDate(a.date)}</span>
+      <span>Source: ${esc(a.source)}</span>${link}${followUpLabel(a)}
+    </div>
+    ${a.notes ? `<div class="notes">${esc(a.notes)}</div>` : ""}
+    <div class="actions">
+      ${NEXT[a.status] ? `<button class="btn small" data-action="next" data-id="${esc(a.id)}">Move to ${NEXT[a.status]} →</button>` : ""}
+      ${!TERMINAL.includes(a.status) ? `<button class="ghost small" data-action="reject" data-id="${esc(a.id)}">Mark rejected</button>` : ""}
+      ${a.followUp && !TERMINAL.includes(a.status) ? `<button class="ghost small" data-action="followup-done" data-id="${esc(a.id)}">Mark follow-up done</button>` : ""}
+      <button class="ghost small" data-action="open" data-id="${esc(a.id)}">Details</button>
+      <button class="ghost small" data-action="edit" data-id="${esc(a.id)}">Edit</button>
+      <button class="ghost small danger push" data-action="delete" data-id="${esc(a.id)}">Delete</button>
+    </div>
+  </article>`;
+}
+
+function boardCardHTML(a){
+  const follow = followUpLabel(a);
+  return `
+  <article class="board-card" draggable="true" tabindex="0" data-drag-id="${esc(a.id)}" data-action="open" data-id="${esc(a.id)}" title="Open details">
+    <div class="card-top">
+      <div class="initial" aria-hidden="true">${esc((a.company || "?")[0].toUpperCase())}</div>
+      <div><div class="company">${esc(a.company)}</div><div class="role">${esc(a.role)}</div></div>
+    </div>
+    <div class="meta"><span class="dot ${esc(a.status)}"></span><span>${esc(a.status)} · ${fmtDate(a.date)} · ${esc(a.source)}</span></div>
+    ${follow ? `<div class="follow">${clockSVG}${follow}</div>` : ""}
+    <div class="card-actions">
+      ${NEXT[a.status] ? `<button data-action="next" data-id="${esc(a.id)}">Move to ${NEXT[a.status]}</button>` : ""}
+      <button data-action="edit" data-id="${esc(a.id)}">Edit</button>
+      ${!TERMINAL.includes(a.status) ? `<button data-action="reject" data-id="${esc(a.id)}">Reject</button>` : ""}
+      <button data-action="delete" data-id="${esc(a.id)}">Delete</button>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const counts = Object.fromEntries(STATUSES.map(s => [s, apps.filter(a => a.status === s).length]));
+  const inPipeline = apps.filter(a => !TERMINAL.includes(a.status)).length;
+  const responded = apps.filter(a => a.status !== "Applied").length;
+  const rate = apps.length ? Math.round(responded / apps.length * 100) : 0;
+  const dueSoon = apps.filter(a => a.followUp && !TERMINAL.includes(a.status) && daysUntil(a.followUp) <= 7).length;
+  $("stats").innerHTML = apps.length
+    ? `<b>${apps.length}</b> total · <b>${inPipeline}</b> in pipeline · <b>${counts.Interview}</b> interview${counts.Interview === 1 ? "" : "s"} · <b>${counts.Offer}</b> offer${counts.Offer === 1 ? "" : "s"} · <b>${rate}%</b> response rate${dueSoon ? ` · <b>${dueSoon}</b> follow-up${dueSoon === 1 ? "" : "s"} due` : ""}`
+    : "Track every application from applied to offer, with follow-ups in one place.";
+
+  const fs = $("filterStatus").value;
+  $("pipeline").innerHTML = STATUSES.map(s => `
+    <button class="chip ${fs === s ? "active" : ""}" onclick="toggleFilter('${s}')" aria-pressed="${fs === s}">
+      <span class="dot ${s}"></span>${s} <b>${counts[s]}</b></button>`).join("");
+
+  $("viewList").classList.toggle("active", view === "list");
+  $("viewBoard").classList.toggle("active", view === "board");
+
+  // "Due today / overdue" section, list view only.
+  const dueNow = apps.filter(a => a.followUp && !TERMINAL.includes(a.status) && daysUntil(a.followUp) <= 0)
+                     .sort((a,b) => a.followUp.localeCompare(b.followUp));
+  $("dueSection").innerHTML = (view === "list" && dueNow.length) ? `
+    <section class="due-box" aria-label="Follow-ups due today or overdue">
+      <h2>Due today / overdue (${dueNow.length})</h2>
+      ${dueNow.map(a => `
+        <div class="due-row">
+          <span><strong>${esc(a.company)}</strong> · ${esc(a.role)} — ${followUpLabel(a)}</span>
+          <button class="ghost small" data-action="followup-done" data-id="${esc(a.id)}">Mark follow-up done</button>
+        </div>`).join("")}
+    </section>` : "";
+
+  const list = filteredApps();
+  if(!apps.length){
+    $("list").innerHTML = `<div class="empty"><b>No applications yet</b>
+      Add your first application, or load demo data to explore.
+      <div class="empty-actions">
+        <button class="btn" onclick="openForm()">+ Add job</button>
+        <button class="ghost" onclick="loadDemo()">Load demo data</button>
+      </div></div>`;
+    return;
+  }
+  if(!list.length){
+    $("list").innerHTML = `<div class="empty"><b>Nothing matches</b>
+      No applications match your search or filters.
+      <div class="empty-actions"><button class="ghost" onclick="clearFilters()">Clear filters</button></div></div>`;
+    return;
+  }
+  if(view === "board"){
+    $("list").innerHTML = `<div class="board">${STATUSES.map(s => {
+      const col = list.filter(a => a.status === s);
+      return `<section class="column" data-column="${s}" aria-label="${s} column">
+        <div class="column-head"><span class="dot ${s}"></span><h2>${s}</h2><span class="count">${col.length}</span>
+          <button class="add-here" onclick="openForm('${s}')" aria-label="Add application to ${s}" title="Add to ${s}">+</button></div>
+        ${col.length ? col.map(boardCardHTML).join("") : `<div class="column-empty">Drop cards here</div>`}
+      </section>`;
+    }).join("")}</div>`;
+    wireDragAndDrop();
+  }else{
+    $("list").innerHTML = list.map(cardHTML).join("");
+  }
+}
+
+/* ---------- board drag-and-drop (HTML5) ---------- */
+function wireDragAndDrop(){
+  document.querySelectorAll("[data-drag-id]").forEach(card => {
+    card.addEventListener("dragstart", e => {
+      e.dataTransfer.setData("text/plain", card.dataset.dragId);
+      e.dataTransfer.effectAllowed = "move";
+      card.classList.add("dragging");
+    });
+    card.addEventListener("dragend", () => card.classList.remove("dragging"));
+  });
+  document.querySelectorAll("[data-column]").forEach(col => {
+    col.addEventListener("dragover", e => { e.preventDefault(); col.classList.add("drag-over"); });
+    col.addEventListener("dragleave", e => { if(!col.contains(e.relatedTarget)) col.classList.remove("drag-over"); });
+    col.addEventListener("drop", e => {
+      e.preventDefault(); col.classList.remove("drag-over");
+      const id = e.dataTransfer.getData("text/plain");
+      if(id) setStatus(id, col.dataset.column);   // records statusHistory too
+    });
+  });
+}
+
+/* ---------- one delegated click handler for card/drawer buttons ---------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-action]");
+  if(!el) return;
+  const { action, id } = el.dataset;
+  const a = findApp(id);
+  if(action === "open") openDrawer(id);
+  else if(action === "edit") editApp(id);
+  else if(action === "delete") deleteApp(id);
+  else if(action === "next" && a && NEXT[a.status]) setStatus(id, NEXT[a.status]);
+  else if(action === "reject") setStatus(id, "Rejected");
+  else if(action === "followup-done") markFollowUpDone(id);
+});
+// Keyboard: Enter on a focused board card opens its details.
+document.addEventListener("keydown", e => {
+  if(e.key === "Enter" && e.target.classList?.contains("board-card")) openDrawer(e.target.dataset.id);
+});
+// Clicking the dimmed backdrop (not the panel) closes overlays; Esc too.
+$("formOverlay").addEventListener("click", e => { if(e.target === e.currentTarget) closeForm(); });
+$("drawerOverlay").addEventListener("click", e => { if(e.target === e.currentTarget) closeDrawer(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeForm(); closeDrawer(); } });
+["search","filterStatus","filterSource","sort"].forEach(id => $(id).addEventListener("input", render));
+
+/* ---------- demo data ---------- */
+function loadDemo(){
+  if(apps.length && !confirm("Replace your current applications with demo data?")) return;
+  const d = n => { const t = new Date(); t.setDate(t.getDate() + n); return t.toISOString().slice(0,10); };
+  const hist = (...statuses) => statuses.map((status,i) =>
+    ({ status, at:new Date(Date.now() - (statuses.length - i) * 86400000).toISOString() }));
+  apps = [
+    {id:1,company:"Google",role:"SWE Intern",link:"https://careers.google.com",date:d(-12),followUp:d(2),source:"Company Website",status:"Interview",notes:"Round 1 done — DSA + project discussion. Revise graphs.",recruiterName:"",recruiterEmail:"",statusHistory:hist("Applied","Test","Interview")},
+    {id:2,company:"Microsoft",role:"SDE Intern",link:"",date:d(-8),followUp:d(0),source:"Referral",status:"Test",notes:"OA on Codility. Referred by senior.",recruiterName:"",recruiterEmail:"",statusHistory:hist("Applied","Test")},
+    {id:3,company:"Flipkart",role:"SDE Intern",link:"",date:d(-20),followUp:"",source:"LinkedIn",status:"Offer",notes:"Offer received. Compare stipend + PPO chances.",recruiterName:"",recruiterEmail:"",statusHistory:hist("Applied","Test","Interview","Offer")},
+    {id:4,company:"Zomato",role:"Frontend Intern",link:"",date:d(-3),followUp:d(4),source:"Wellfound",status:"Applied",notes:"React + TypeScript role.",recruiterName:"",recruiterEmail:"",statusHistory:hist("Applied")},
+    {id:5,company:"Amazon",role:"SDE Intern",link:"",date:d(-30),followUp:"",source:"Company Website",status:"Rejected",notes:"Rejected after OA. Improve DP speed.",recruiterName:"",recruiterEmail:"",statusHistory:hist("Applied","Test","Rejected")}
+  ];
+  save(); render(); toast("Demo data loaded.");
+}
+
+/* ---------- boot: returning users skip the welcome screen ---------- */
+fillSelects();
+if(user){ $("loginModal").classList.add("hidden"); init(); }
+else{ $("loginName").focus(); }
+</script>
+</body>
+</html>
